@@ -1,0 +1,12 @@
+# Ignorar directorio de compilación de Maven
+/target/
+
+# Ignorar archivos de IDE (NetBeans, Eclipse, IntelliJ, etc.)
+.idea/
+.classpath
+.project
+.settings/
+*.iml
+
+# Ignorar archivos de registro
+*.log
