@@ -1,0 +1,94 @@
+#entrenadores {
+    padding: 6rem 0;
+    background: #050507; /* igual que login/horarios */
+}
+
+/* CARD PREMIUM */
+.coach-card {
+    background: rgba(10, 10, 14, 0.55) !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    border-radius: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    transition: all .3s ease;
+    position: relative;
+}
+
+/* Hover: levanta y se ilumina */
+.coach-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 12px 35px rgba(239, 83, 80, 0.35);
+    border-color: rgba(239, 83, 80, 0.4) !important;
+}
+
+/* Imagen */
+.coach-card img {
+    width: 100%;
+    object-fit: cover;
+    transition: all .35s ease;
+    filter: brightness(60%) saturate(70%);
+}
+
+/* Hover: imagen se aclara */
+.coach-card:hover img {
+    filter: brightness(88%) saturate(100%);
+}
+
+/* Contenido */
+.coach-card .card-body {
+    padding: 1.8rem 1.4rem;
+    text-align: center;
+}
+
+/* Nombre */
+.coach-card .card-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
+
+/* Rol – estilo tag premium */
+.coach-card .card-text {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 12px;
+    background: rgba(239, 83, 80, 0.12);
+    border: 1px solid rgba(239, 83, 80, 0.35);
+    color: #EF5350;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Efecto de iluminación superior */
+.coach-card::before {
+    content: "";
+    position: absolute;
+    top: -60%;
+    left: -60%;
+    width: 220%;
+    height: 220%;
+    background: radial-gradient(circle, rgba(239,83,80,0.12), transparent 60%);
+    transform: scale(0);
+    transition: .4s ease;
+}
+
+/* Se ilumina el fondo en hover */
+.coach-card:hover::before {
+    transform: scale(1);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .coach-card .card-body {
+        padding: 1.4rem;
+    }
+    .coach-card .card-title {
+        font-size: 1.25rem;
+    }
+}

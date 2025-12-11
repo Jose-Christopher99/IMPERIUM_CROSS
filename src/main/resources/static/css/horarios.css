@@ -1,0 +1,514 @@
+
+/* CONTENEDOR GENERAL */
+.schedule-container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-bottom: 25px;
+}
+
+/* TARJETA DE CLASE */
+.schedule-card {
+    background: rgba(20,20,23,0.75);
+    border-radius: 18px;
+    padding: 18px 22px;
+    border: 1px solid rgba(255,255,255,0.06);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 22px;
+
+    backdrop-filter: blur(18px);
+    transition: transform .25s ease, box-shadow .25s ease, border .25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glow suave tipo Apple */
+.schedule-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at var(--mouse-x) var(--mouse-y),
+        rgba(239,83,80,0.25),
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity .35s ease;
+    pointer-events: none;
+}
+
+.schedule-card:hover::before {
+    opacity: 1;
+}
+
+.schedule-card:hover {
+    transform: translateY(-4px);
+    border: 1px solid rgba(239,83,80,0.15);
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.55),
+        0 0 24px rgba(239,83,80,0.20);
+}
+
+/* COLUMNA IZQUIERDA */
+.schedule-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.schedule-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+
+.schedule-sub {
+    font-size: 0.9rem;
+    opacity: .75;
+}
+
+.schedule-meta {
+    display: flex;
+    gap: 14px;
+    font-size: .85rem;
+    opacity: .85;
+}
+
+.schedule-meta i {
+    opacity: .9;
+}
+
+/* COLUMNA DERECHA */
+.schedule-right {
+    text-align: right;
+    min-width: 140px;
+}
+
+/* BADGES */
+.badge-status {
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    border-radius: 8px;
+}
+
+.badge-activa {
+    background: rgba(76, 175, 80, 0.25);
+    color: #8BC34A;
+}
+
+.badge-inactiva {
+    background: rgba(255, 82, 82, 0.25);
+    color: #FF5252;
+}
+
+/* BOTÓN */
+.btn-reservar {
+    width: 100%;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: 600;
+
+    background: linear-gradient(135deg, #d32f2f, #ef5350);
+    border: none;
+    color: #fff;
+
+    transition: .25s ease;
+}
+
+.btn-reservar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(239,83,80,0.55);
+}
+
+.btn-reservada {
+    width: 100%;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(76,175,80,0.12);
+    color: #8BC34A;
+    border: 1px solid rgba(76,175,80,0.25);
+    font-weight: 600;
+}
+
+/* Indicador de cupos */
+.cupos-text {
+    font-size: .8rem;
+    opacity: .8;
+}
+
+/* TABS */
+.nav-pills .nav-link {
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 10px 16px;
+    color: #ddd;
+    font-weight: 600;
+    transition: .25s ease;
+}
+
+.nav-pills .nav-link:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.nav-pills .nav-link.active {
+    background: linear-gradient(135deg, #ef5350, #d32f2f);
+    font-weight: 700;
+    color: white;
+}
+
+/* Separación entre los botones de los días */
+.nav-pills .nav-item {
+    margin-right: 10px; /* espacio entre tabs */
+}
+
+/* Último item sin margen extra */
+.nav-pills .nav-item:last-child {
+    margin-right: 0;
+}
+
+/* Extra: estilo mejorado para verlos más modernos */
+.nav-pills .nav-link {
+    border-radius: 10px !important;
+    padding: 8px 16px;
+}
+
+.nav-pills .nav-link.active {
+    background: linear-gradient(135deg, #ff3e3e, #c62828);
+    color: #fff !important;
+}
+
+.mensaje-usuario-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+}
+
+.mensaje-usuario {
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #fff;
+    margin-top: 10px;
+    box-shadow: 0px 4px 14px rgba(0,0,0,0.3);
+    opacity: 0;
+    animation: toastInOut 3s ease forwards;
+}
+
+.mensaje-success { background: #28a745; }
+.mensaje-error { background: #dc3545; }
+.mensaje-info { background: #0d6efd; }
+
+@keyframes toastInOut {
+    0%   { transform: translateX(40px); opacity: 0; }
+    10%  { transform: translateX(0);    opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateX(40px); opacity: 0; }
+}
+
+/* ============================================================
+   MODAL RESERVA — GLASS PREMIUM + DARK MINIMAL
+   ============================================================ */
+
+.modal-content {
+    background: rgba(20, 20, 22, 0.55) !important; /* Glassmorphism */
+    backdrop-filter: blur(18px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.09) !important; /* Dark minimal */
+    border-radius: 18px !important;
+    box-shadow:
+        0 12px 28px rgba(0,0,0,0.55),
+        0 0 18px rgba(255,255,255,0.05) inset;
+
+    padding: 0 !important;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Borde brillante PREMIUM */
+.modal-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 88, 88, 0.8),
+        rgba(239, 83, 80, 0.35),
+        rgba(255, 255, 255, 0.15)
+    );
+    
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+
+    pointer-events: none;
+    opacity: 0.55;
+}
+
+/* HEADER */
+.modal-header {
+    background: rgba(0,0,0,0.35) !important;
+    border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+/* BODY */
+.modal-body {
+    background: rgba(0,0,0,0.20) !important;
+    border-radius: 0 !important;
+}
+
+/* FOOTER */
+.modal-footer {
+    background: rgba(0,0,0,0.30) !important;
+    border-top: 1px solid rgba(255,255,255,0.07) !important;
+}
+
+/* Texto del modal */
+.modal-title {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* Caja gris de información */
+.modal-body .bg-secondary.bg-opacity-25 {
+    background: rgba(255,255,255,0.06) !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255,255,255,0.05) !important;
+    padding: 14px !important;
+}
+
+/* Botón verde premium */
+#btn-confirmar-reserva {
+    background: linear-gradient(135deg, #43a047, #66bb6a) !important;
+    border: none !important;
+    font-weight: 600 !important;
+    border-radius: 12px !important;
+    transition: 0.25s ease !important;
+}
+
+#btn-confirmar-reserva:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(76,175,80,0.45) !important;
+}
+
+/* Botón cancelar */
+.modal-footer .btn-outline-light {
+    border-radius: 12px !important;
+    font-weight: 500 !important;
+}
+
+/* ============================================================
+   📱 RESPONSIVE — HORARIOS (OPTIMIZADO)
+   ============================================================ */
+
+/* ============================
+   🔹 1200px (Laptop)
+   ============================ */
+@media (max-width: 1200px) {
+
+    .schedule-card {
+        padding: 16px 18px;
+        gap: 18px;
+    }
+
+    .schedule-title {
+        font-size: 1.05rem;
+    }
+}
+
+
+
+/* ============================
+   🔹 992px (Tablet Horizontal)
+   ============================ */
+@media (max-width: 992px) {
+
+    .schedule-card {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .schedule-right {
+        min-width: 120px;
+    }
+
+    .btn-reservar,
+    .btn-reservada {
+        padding: 8px 12px;
+        font-size: .85rem;
+    }
+
+    .nav-pills .nav-link {
+        padding: 8px 14px;
+        font-size: .9rem;
+    }
+}
+
+
+
+/* ============================
+   🔹 768px (Tablet Vertical)
+   ============================ */
+@media (max-width: 768px) {
+
+    .schedule-card {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        gap: 14px;
+        padding: 18px;
+    }
+
+    .schedule-right {
+        width: 100%;
+        text-align: left;
+        min-width: unset;
+    }
+
+    .btn-reservar,
+    .btn-reservada {
+        width: 100%;
+        padding: 10px;
+        font-size: .9rem;
+        margin-top: 6px;
+    }
+
+    .schedule-meta {
+        gap: 10px;
+        font-size: .82rem;
+    }
+
+    /* Tabs tipo app (scroll horizontal) */
+    .nav-pills {
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+    }
+    .nav-pills::-webkit-scrollbar { display: none; }
+}
+
+
+
+/* ============================
+   🔹 576px (Celulares)
+   ============================ */
+@media (max-width: 576px) {
+
+    .schedule-card {
+        padding: 15px 12px;
+        border-radius: 14px;
+        gap: 12px;
+    }
+
+    .schedule-title {
+        font-size: 1rem;
+    }
+
+    .schedule-sub {
+        font-size: .85rem;
+    }
+
+    .schedule-meta {
+        font-size: .78rem;
+        gap: 7px;
+    }
+
+    .badge-status {
+        font-size: .7rem;
+        padding: 4px 8px;
+    }
+
+    .btn-reservar,
+    .btn-reservada {
+        padding: 12px;
+        border-radius: 10px;
+        font-size: .92rem;
+    }
+
+    .nav-pills .nav-link {
+        padding: 6px 14px;
+        font-size: .85rem;
+    }
+
+    #btn-confirmar-reserva,
+    .modal-footer .btn-outline-light {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .modal-content {
+        border-radius: 14px !important;
+    }
+}
+
+
+
+/* ============================
+   🔹 420px (Celular pequeño)
+   ============================ */
+@media (max-width: 420px) {
+
+    .schedule-card {
+        padding: 13px 10px;
+        gap: 10px;
+    }
+
+    .schedule-title {
+        font-size: .95rem;
+    }
+
+    .schedule-meta {
+        font-size: .75rem;
+    }
+
+    .btn-reservar,
+    .btn-reservada {
+        padding: 11px;
+        font-size: .88rem;
+    }
+
+    .nav-pills .nav-link {
+        padding: 5px 12px;
+        font-size: .8rem;
+    }
+}
+
+
+
+/* ============================
+   🔹 360px (Muy pequeño)
+   ============================ */
+@media (max-width: 360px) {
+
+    .schedule-card {
+        padding: 12px 9px;
+        border-radius: 12px;
+    }
+
+    .schedule-title {
+        font-size: .9rem;
+    }
+
+    .schedule-sub {
+        font-size: .78rem;
+    }
+
+    .btn-reservar,
+    .btn-reservada {
+        padding: 9px;
+        font-size: .83rem;
+    }
+}

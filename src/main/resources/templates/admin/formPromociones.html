@@ -1,0 +1,72 @@
+<div class="container mt-4">
+
+    <div class="am-header mb-4">
+        <h1 th:text="${promocion.idPromocion != null ? 'Editar Promoción' : 'Nueva Promoción'}"></h1>
+        <p>Configuración de promociones • Imperium Cross</p>
+    </div>
+
+    <div class="am-card p-4">
+
+        <form id="form-promocion" th:action="@{/admin/promociones/guardar}" method="post">
+
+            <input type="hidden" name="idPromocion" th:value="${promocion.idPromocion}">
+
+            <div class="mb-3">
+                <label class="am-label">Nombre de la promoción</label>
+                <input type="text" name="nombre"
+                       th:value="${promocion.nombre}"
+                       required class="am-input"
+                       placeholder="Ej: Black Friday, Promo verano, etc.">
+            </div>
+
+            <div class="mb-3">
+                <label class="am-label">Descuento (%)</label>
+                <div class="d-flex gap-2">
+                    <input type="number" name="porcentajeDescto"
+                           th:value="${promocion.porcentajeDescto}"
+                           class="am-input" min="1" max="100" required>
+                    <div class="promo-tag-preview">
+                        <span>OFF</span>
+                    </div>
+                </div>
+                <small class="am-help-text">Entre 1% y 100%.</small>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="am-label">Fecha de inicio</label>
+                    <input type="date" name="fechaInicio"
+                           th:value="${promocion.fechaInicio}"
+                           required class="am-input">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="am-label">Fecha de fin</label>
+                    <input type="date" name="fechaFin"
+                           th:value="${promocion.fechaFin}"
+                           required class="am-input">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="am-label">Estado</label>
+                <select name="estado" class="am-select">
+                    <option value="true" th:selected="${promocion.estado}">Activa</option>
+                    <option value="false" th:selected="${!promocion.estado}">Inactiva</option>
+                </select>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button class="am-btn-primary" type="submit">
+                    <i class="fa-solid fa-floppy-disk me-2"></i> Guardar
+                </button>
+
+                <a href="#" class="am-btn-secondary load-section"
+                   data-url="/admin/promociones">
+                    Cancelar
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>

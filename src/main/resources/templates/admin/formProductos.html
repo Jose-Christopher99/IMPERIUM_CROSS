@@ -1,0 +1,105 @@
+<div class="container mt-4">
+
+    <div class="am-header mb-4">
+        <h1 th:text="${producto.idProducto != null ? 'Editar Producto' : 'Nuevo Producto'}"></h1>
+        <p>Configuración de producto • Imperium Cross</p>
+    </div>
+
+    <div class="am-card p-4 mb-3">
+
+        <h5 class="mb-2">Vista previa</h5>
+
+        <div class="am-img-wrapper">
+            <img id="previewImagen"
+                 th:if="${producto.imagen != null}"
+                 th:src="@{'/uploads/productos/{img}'(img=${producto.imagen})}"
+                 class="am-img-preview">
+
+            <img id="previewImagen"
+                 th:if="${producto.imagen == null}"
+                 src="/img/no-image.png"
+                 class="am-img-preview">
+        </div>
+
+    </div>
+
+    <div class="am-card p-4">
+
+        <form th:action="@{/admin/productos/guardar}"
+              method="post"
+              enctype="multipart/form-data"
+              id="form-producto">
+
+            <input type="hidden" name="idProducto" th:value="${producto.idProducto}" />
+
+            <div class="mb-3">
+                <label class="am-label">Nombre</label>
+                <input type="text" class="am-input" name="nombre"
+                       th:value="${producto.nombre}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="am-label">Categoría</label>
+                <select class="am-select" name="categoriaId" required>
+                    <option value="">Seleccione...</option>
+
+                    <option th:each="c : ${categorias}"
+                            th:value="${c.idCategoria}"
+                            th:text="${c.nombreCategoria}"
+                            th:selected="${producto.categoria != null 
+                                          and producto.categoria.idCategoria == c.idCategoria}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="am-label">Promoción</label>
+                <select class="am-select" name="promocionId">
+                    <option value="">Sin promoción</option>
+
+                    <option th:each="pr : ${promociones}"
+                            th:value="${pr.idPromocion}"
+                            th:text="${pr.nombre + ' (' + pr.porcentajeDescto + '%)'}"
+                            th:selected="${producto.promocion != null 
+                                          and producto.promocion.idPromocion == pr.idPromocion}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="am-label">Precio (S/)</label>
+                <input type="number" step="0.01" class="am-input"
+                       name="precioUnitario"
+                       th:value="${producto.precioUnitario}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="am-label">Stock</label>
+                <input type="number" class="am-input"
+                       name="stock"
+                       th:value="${producto.stock}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="am-label">Estado</label>
+                <select class="am-select" name="estado">
+                    <option value="true" th:selected="${producto.estado == true}">Activo</option>
+                    <option value="false" th:selected="${producto.estado == false}">Inactivo</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="am-label">Imagen del producto</label>
+                <input type="file" name="file" id="imagenInput" accept="image/*" class="form-control">
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="am-btn-primary">Guardar</button>
+
+                <a href="#" class="am-btn-secondary load-section"
+                   data-url="/admin/productos">Cancelar</a>
+            </div>
+
+        </form>
+    </div>
+</div>

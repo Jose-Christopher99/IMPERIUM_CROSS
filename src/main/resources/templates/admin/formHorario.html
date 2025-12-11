@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8"> 
+                
+                <div class="card" style="background-color: #1a1a1a; border: 1px solid #333; color: white;">
+                    <div class="card-header border-bottom border-secondary d-flex justify-content-between align-items-center p-4">
+                        <h3 class="m-0 fw-bold">
+                            <i class="fa-solid fa-clock me-2 text-danger"></i>
+                            <span th:text="${horario.idHorario != null} ? 'Editar Horario' : 'Nuevo Horario'"></span>
+                        </h3>
+                        <a href="#" class="btn btn-outline-light btn-sm load-section" data-url="/admin/horarios">
+                            <i class="fa-solid fa-arrow-left"></i> Volver
+                        </a>
+                    </div>
+                    
+                    <div class="card-body p-4">
+                        <form id="formHorario" th:action="@{/admin/horarios/guardar}" th:object="${horario}" method="post">
+                            
+                            <input type="hidden" th:field="*{idHorario}" />
+
+                            <div class="mb-4">
+                                <label class="form-label text-muted">Turno (Ej: Mañana)</label>
+                                <input type="text" th:field="*{turno}" class="form-control bg-dark text-white border-secondary" required />
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label text-muted">Hora Inicio</label>
+                                    <input type="time" th:field="*{inicio}" class="form-control bg-dark text-white border-secondary" required />
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label text-muted">Hora Fin</label>
+                                    <input type="time" th:field="*{fin}" class="form-control bg-dark text-white border-secondary" required />
+                                </div>
+                            </div>
+
+                            <div class="mb-4 form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="estadoSwitch" th:field="*{estado}" checked>
+                                <label class="form-check-label" for="estadoSwitch">Horario Activo</label>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-danger btn-lg">
+                                    <i class="fa-solid fa-save me-2"></i> Guardar Horario
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('formHorario').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+
+            const form = this;
+            const formData = new FormData(form);
+
+            fetch(form.action, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (response.ok) {
+                    return response.text();
+                }
+            })
+            .then(html => {
+                const mainContainer = document.querySelector('.dashboard-main') || document.querySelector('main') || document.querySelector('#content-area');
+                if(mainContainer && html) {
+                    mainContainer.innerHTML = html;
+                } else {
+                    window.location.reload(); 
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    </script>
+
+</body>
+</html>

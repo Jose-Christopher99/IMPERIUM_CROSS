@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<th:block th:fragment="sidebar">
+
+    <aside class="dashboard-sidebar sidebar" id="adminSidebar">
+
+        <div class="sidebar-header d-flex justify-content-between align-items-center mb-4 ps-2">
+<span class="sidebar-badge role-text">
+
+    <span th:if="${#authorization.expression('hasAuthority(''ADMIN'') or hasAuthority(''ROLE_ADMIN'')')}">
+        Administrador
+    </span>
+
+    <span th:if="${#authorization.expression('hasAuthority(''REGISTRADOR'') or hasAuthority(''ROLE_REGISTRADOR'')')}">
+        Registrador
+    </span>
+
+</span>
+
+            <button class="sidebar-toggle-btn toggle-btn" id="btnToggleSidebar">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+
+        <!-- Dashboard SOLO ADMIN -->
+        <div class="main-action mb-2"
+             sec:authorize="hasAnyAuthority('ADMIN','ROLE_ADMIN')">
+            <a href="#" data-url="/admin/dashboard" class="sidebar-link load-section active">
+                <i class="fa-solid fa-chart-line"></i> <span>Dashboard</span>
+            </a>
+        </div>
+
+        <nav class="sidebar-menu">
+            
+            <!-- OPERACIONES -->
+            <div class="menu-category"
+                 sec:authorize="hasAnyAuthority('REGISTRADOR','ROLE_REGISTRADOR','ADMIN','ROLE_ADMIN')">OPERACIONES</div>
+
+            <a href="#" data-url="/registrador/nuevo" class="sidebar-link load-section"
+               sec:authorize="hasAnyAuthority('REGISTRADOR','ROLE_REGISTRADOR','ADMIN','ROLE_ADMIN')">
+                <i class="fa-solid fa-cart-plus"></i> <span>Venta Productos</span>
+            </a>
+
+            <a href="#" data-url="/registrador/membresia/nuevo" class="sidebar-link load-section"
+               sec:authorize="hasAnyAuthority('REGISTRADOR','ROLE_REGISTRADOR','ADMIN','ROLE_ADMIN')">
+                <i class="fa-solid fa-id-card"></i> <span>Venta Membresía</span>
+            </a>
+
+            <!-- SUSCRIPCIONES -->
+            <div class="menu-category"
+                 sec:authorize="hasAnyAuthority('REGISTRADOR','ROLE_REGISTRADOR','ADMIN','ROLE_ADMIN')">SUSCRIPCIONES</div>
+
+            <a href="#" data-url="/admin/planes" class="sidebar-link load-section"
+               sec:authorize="hasAnyAuthority('REGISTRADOR','ROLE_REGISTRADOR','ADMIN','ROLE_ADMIN')">
+                <i class="fa-solid fa-clipboard-list"></i> <span>Planes</span>
+            </a>
+
+            <a href="#" data-url="/admin/horarios" class="sidebar-link load-section"
+               sec:authorize="hasAnyAuthority('REGISTRADOR','ROLE_REGISTRADOR','ADMIN','ROLE_ADMIN')">
+                <i class="fa-solid fa-clock"></i> <span>Horarios</span>
+            </a>
+
+            <!-- Clases solo ADMIN -->
+            <div sec:authorize="hasAnyAuthority('ADMIN','ROLE_ADMIN')">
+                <a href="#" data-url="/admin/clases/view" class="sidebar-link load-section">
+                    <i class="fa-solid fa-dumbbell"></i> <span>Clases</span>
+                </a>
+            </div>
+
+            <!-- GESTIÓN -->
+            <div class="menu-category"
+                 sec:authorize="hasAnyAuthority('REGISTRADOR','ROLE_REGISTRADOR','ADMIN','ROLE_ADMIN')">GESTIÓN</div>
+
+            <!-- Solo ADMIN -->
+            <a href="#" data-url="/admin/productos" class="sidebar-link load-section"
+               sec:authorize="hasAnyAuthority('ADMIN','ROLE_ADMIN')">
+                <i class="fa-solid fa-box"></i> <span>Productos</span>
+            </a>
+
+            <a href="#" data-url="/admin/promociones" class="sidebar-link load-section"
+               sec:authorize="hasAnyAuthority('ADMIN','ROLE_ADMIN')">
+                <i class="fa-solid fa-tags"></i> <span>Promociones</span>
+            </a>
+
+            <!-- Pedidos visible para REGISTRADOR y ADMIN -->
+            <a href="#" data-url="/admin/pedidos" class="sidebar-link load-section"
+               sec:authorize="hasAnyAuthority('REGISTRADOR','ROLE_REGISTRADOR','ADMIN','ROLE_ADMIN')">
+                <i class="fa-solid fa-receipt"></i> <span>Pedidos</span>
+            </a>
+
+            <!-- CONSULTAS solo ADMIN -->
+            <div class="menu-category" sec:authorize="hasAnyAuthority('ADMIN','ROLE_ADMIN')">CONSULTAS</div>
+
+            <a href="#" data-url="/admin/usuarios" class="sidebar-link load-section"
+               sec:authorize="hasAnyAuthority('ADMIN','ROLE_ADMIN')">
+                <i class="fa-solid fa-users"></i> <span>Usuarios</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer mt-auto pt-3">
+            <div class="sidebar-separator separator"></div>
+            <a href="/" class="sidebar-link mt-2 no-ajax">
+                <i class="fa-solid fa-house-chimney"></i> <span>Inicio</span>
+            </a>
+            <a th:href="@{/logout}" class="sidebar-link logout mt-2 no-ajax">
+                <i class="fa-solid fa-right-from-bracket"></i> <span>Cerrar sesión</span>
+            </a>
+        </div>
+
+    </aside>
+
+</th:block>
+
+</body>
+</html>

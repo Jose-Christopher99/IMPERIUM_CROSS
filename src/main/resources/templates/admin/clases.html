@@ -1,0 +1,183 @@
+<div class="ic-admin-section" th:fragment="contenido">
+
+    <div class="ic-admin-header d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="ic-admin-title mb-1">Clases Programadas</h2>
+            <p class="ic-admin-subtitle mb-0">
+                Gestiona tus WODs, Open Box y Eventos con estilo Imperium.
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button class="btn btn-danger ic-admin-main-btn"
+                    onclick="cargarContenido('/admin/clases/nueva/view')">
+                <i class="fa-solid fa-plus"></i>&nbsp; Nueva Clase
+            </button>
+        </div>
+    </div>
+
+    <div class="ic-filter-row mb-4 d-flex gap-2 flex-wrap">
+
+        <button class="ic-filter-chip active" data-filter="ALL">Todos</button>
+
+        <button class="ic-filter-chip tipo-wod" data-filter="WOD">WOD</button>
+
+        <button class="ic-filter-chip tipo-openbox" data-filter="OPEN_BOX">Open Box</button>
+
+        <button class="ic-filter-chip tipo-evento" data-filter="EVENTO">Evento</button>
+
+    </div>
+
+    <div class="ic-search-container mb-4">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="ic-search-input" placeholder="Buscar clase, coach, tipo...">
+    </div>
+
+    <div class="row g-3 mb-4 ic-admin-summary-row">
+
+        <div class="col-md-4">
+            <div class="ic-summary-card tipo-wod-border">
+                <div class="ic-summary-label">TOTAL WOD</div>
+                <div class="ic-summary-value"
+                     th:text="${clases.?[tipo.name() == 'WOD'].size()}">
+                </div>
+                <div class="ic-summary-pill tipo-wod">WOD</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="ic-summary-card tipo-openbox-border">
+                <div class="ic-summary-label">OPEN BOX</div>
+                <div class="ic-summary-value"
+                     th:text="${clases.?[tipo.name() == 'OPEN_BOX'].size()}">
+                </div>
+                <div class="ic-summary-pill tipo-openbox">OPEN BOX</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="ic-summary-card tipo-evento-border">
+                <div class="ic-summary-label">EVENTOS ESPECIALES</div>
+                <div class="ic-summary-value"
+                     th:text="${clases.?[tipo.name() == 'EVENTO'].size()}">
+                </div>
+                <div class="ic-summary-pill tipo-evento">EVENTO</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="ic-view-switch mb-3">
+        <button class="ic-view-btn active" data-view="tabla">
+            <i class="fa-solid fa-table"></i> Tabla
+        </button>
+        <button class="ic-view-btn" data-view="agenda" disabled>
+            <i class="fa-solid fa-list"></i> Agenda (pronto)
+        </button>
+        <button class="ic-view-btn" data-view="calendario" disabled>
+            <i class="fa-solid fa-calendar-week"></i> Calendario (pronto)
+        </button>
+    </div>
+
+    <div id="view-tabla" class="clases-view active">
+
+        <div class="ic-table-shell">
+            <table class="table table-hover align-middle ic-classes-table">
+                <thead>
+                <tr>
+                    <th>Clase</th>
+                    <th>Fecha</th>
+                    <th>Horario</th>
+                    <th>Tipo</th>
+                    <th>Coach</th>
+                    <th>Capacidad</th>
+                    <th>Estado</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="clase : ${clases}"
+                    th:attr="data-tipo=${clase.tipo}"
+                    th:class="'clase-row ' +
+                               (${clase.tipo} == 'WOD' ? 'tipo-wod-row' :
+                               (${clase.tipo} == 'OPEN_BOX' ? 'tipo-openbox-row' : 'tipo-evento-row'))">
+
+                    <td>
+                        <div class="d-flex flex-column">
+                            <span class="ic-class-name" th:text="${clase.nombre}"></span>
+                            <small class="ic-class-id" th:text="'ID #' + ${clase.id}"></small>
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="ic-date-main"
+                              th:text="${#temporals.format(clase.fecha, 'EEE d MMM')}"></span><br>
+                        <small class="ic-date-sub"
+                               th:text="${#temporals.format(clase.fecha, 'yyyy')}"></small>
+                    </td>
+
+                    <td>
+                        <span class="ic-hour-pill"
+                              th:text="${clase.horaInicio + ' - ' + clase.horaFin}"></span>
+                    </td>
+
+                    <td>
+                        <span class="tipo-chip"
+                              th:classappend="${
+                                    clase.tipo == 'WOD' ? ' tipo-wod' :
+                                    (clase.tipo == 'OPEN_BOX' ? ' tipo-openbox' : ' tipo-evento')
+                              }"
+                              th:text="${clase.tipo}">
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="ic-coach-name"
+                              th:text="${coachesMap[clase.entrenadorId] != null ?
+                                        coachesMap[clase.entrenadorId] : '—'}"></span>
+                    </td>
+
+                    <td>
+                        <span class="ic-capacidad-pill">
+                            <i class="fa-solid fa-user-group"></i>
+                            <span th:text="${clase.capacidad}"></span>
+                        </span>
+                    </td>
+
+                    <td>
+                        <span th:text="${clase.estado ? 'Activa' : 'Inactiva'}"
+                              th:class="'ic-status-pill ' + (${clase.estado} ? 'status-activa' : 'status-inactiva')">
+                        </span>
+                    </td>
+
+                    <td class="text-center">
+                        <div class="btn-group btn-group-sm">
+                            <button class="btn btn-outline-light ic-btn-ghost"
+                                    th:onclick="'cargarContenido(\'/admin/clases/editar/' + ${clase.id} + '/view\')'">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+
+                            <button class="btn btn-outline-danger ic-btn-ghost"
+                                    th:onclick="'cargarContenido(\'/admin/clases/eliminar/' + ${clase.id} + '\')'">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <div id="view-agenda" class="clases-view d-none">
+        <p class="text-muted">Vista agenda próximamente 💡</p>
+    </div>
+
+    <div id="view-calendario" class="clases-view d-none">
+        <p class="text-muted">Vista calendario semanal próximamente 📆</p>
+    </div>
+
+</div>

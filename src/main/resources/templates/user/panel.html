@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Panel de Usuario | Imperium Cross</title>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/css/dashboard.css}" />
+        <link rel="stylesheet" th:href="@{/css/mis-reservas.css}">
+        <link rel="stylesheet" th:href="@{/css/horarios.css}">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    </head>
+
+    <body class="dashboard-body">
+
+        <div class="dashboard-overlay"></div>
+
+        <div class="dashboard-wrapper">
+
+            <header class="ic-panel-navbar">
+                <div class="ic-navbar-wrapper">
+
+                    <div class="ic-navbar-left d-flex align-items-center gap-2">
+                        <img th:src="@{/img/logo-texto.png}" alt="Imperium Cross" class="ic-navbar-logo">
+                    </div>
+
+                    <div class="ic-navbar-right d-flex align-items-center gap-3">
+                        <div class="user-info text-end">
+                            <h6 class="mb-0 text-white fw-semibold" th:text="${usuario.persona.nombre}">Usuario</h6>
+                            <small class="text-secondary" th:text="${usuario.correo}">correo@ejemplo.com</small>
+                        </div>
+
+                        <div id="userAvatar" class="ic-avatar">
+                            <img th:if="${usuario.persona.fotoPerfil != null and !#strings.startsWith(usuario.persona.fotoPerfil, 'avatar_')}"
+                                 th:src="@{'/uploads/perfiles/' + ${usuario.persona.fotoPerfil} + '?v=' + ${#dates.createNow().time}}"
+                                 class="avatar-img" />
+                            <span th:if="${#strings.startsWith(usuario.persona.fotoPerfil, 'avatar_')}"
+                                  th:text="${usuario.persona.nombre.substring(0,1) + usuario.persona.apellidoP.substring(0,1)}"
+                                  class="avatar-text"></span>
+                        </div>
+                    </div>
+
+                </div>
+            </header>
+
+            <main class="dashboard-main">
+                <div class="dashboard-shell">
+
+                    <aside class="dashboard-sidebar" id="sidebar">
+
+                        <div id="toggleSidebar" class="toggle-btn">
+                            <i class="bi bi-chevron-left"></i>
+                        </div>
+
+                        <nav class="sidebar-menu">
+
+                            <a href="#" class="sidebar-link" data-page="/perfil">
+                                <i class="bi bi-person-circle"></i>
+                                <span>Perfil</span>
+                            </a>
+
+                            <a href="#" class="sidebar-link" data-page="/horarios">
+                                <i class="bi bi-calendar-event"></i>
+                                <span>Horarios</span>
+                            </a>
+
+                            <a href="#" class="sidebar-link" data-page="/mis-reservas">
+                                <i class="bi bi-clipboard2-check"></i>
+                                <span>Reservas</span>
+                            </a>
+
+                            <hr class="sidebar-divider">
+
+                            <a th:href="@{/}" class="sidebar-link">
+                                <i class="bi bi-house-door-fill"></i>
+                                <span>Inicio</span>
+                            </a>
+
+                            <a th:href="@{/logout}" class="sidebar-link logout">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span>Cerrar sesión</span>
+                            </a>
+
+                        </nav>
+
+                    </aside>
+
+                    <section id="dashboard-content" class="dashboard-content p-5 flex-grow-1">
+
+                        <div id="panel-home">
+
+                            <div class="welcome mb-5">
+                                <h2 class="text-white fw-bold">
+                                    Bienvenido,
+                                    <span th:text="${usuario.persona.nombre.toUpperCase()}">USUARIO</span>
+                                </h2>
+                                <p class="text-secondary">Gestiona tu cuenta, horarios y membresías desde tu panel.</p>
+                            </div>
+
+                            <div class="cards-center">
+                                <div class="dashboard-card clickable" data-page="/perfil">
+                                    <div class="card-glow"></div>
+                                    <i class="bi bi-person-circle"></i>
+                                    <h5>Tu Perfil</h5>
+                                    <p>Configura tu cuenta</p>
+                                </div>
+
+                                <div class="dashboard-card clickable" data-page="/horarios">
+                                    <div class="card-glow"></div>
+                                    <i class="bi bi-calendar-event"></i>
+                                    <h5>Horarios</h5>
+                                    <p>Clases y reservas</p>
+                                </div>
+
+                                <div class="dashboard-card clickable" data-page="/mis-reservas">
+                                    <div class="card-glow"></div>
+                                    <i class="bi bi-clipboard2-check"></i>
+                                    <h5>Mis Reservas</h5>
+                                    <p>Control de asistencia</p>
+                                </div>
+                            </div>
+
+                            <div class="membership-wrapper">
+                                <div class="membership-card membership-large"
+                                     th:classappend="${membresia != null and !vigente and !pausada} ? ' expired'"
+                                     th:onclick="'location.href=\'' + (membresia != null ? '/mi-membresia' : '/planes') + '\';'">
+
+                                    <div class="card-glow"></div>
+
+                                    <div class="membership-content">
+
+                                        <div class="membership-left">
+                                            <i class="bi bi-award"></i>
+                                        </div>
+
+                                        <div class="membership-right">
+                                            <h4 class="m-title">Estado de tu Membresía</h4>
+
+                                            <h6 class="m-plan"
+                                                th:text="${membresia != null ? membresia.membresia.nombre : 'Sin membresía activa'}">
+                                            </h6>
+
+                                            <p th:if="${membresia != null and pausada}">
+                                                <span class="badge bg-warning text-dark">PAUSADA</span>
+                                                — desde el 
+                                                <strong th:text="${#temporals.format(membresia.fechaPausa, 'dd/MM/yyyy')}"></strong>
+                                            </p>
+
+                                            <p th:if="${membresia != null and !pausada and vigente}">
+                                                <span class="badge bg-success">ACTIVA</span>
+                                                — vence el 
+                                                <strong th:text="${#temporals.format(membresia.fechaFin, 'dd/MM/yyyy')}"></strong>
+                                            </p>
+
+                                            <p th:if="${membresia != null and !vigente and !pausada}">
+                                                <span class="badge bg-dark text-white">FINALIZADA</span>
+                                                — venció el 
+                                                <strong th:text="${#temporals.format(membresia.fechaFin, 'dd/MM/yyyy')}"></strong>
+                                            </p>
+
+                                            <p th:if="${membresia == null}">
+                                                Actualmente no tienes una membresía activa.
+                                            </p>
+
+                                            <p th:if="${membresia != null and pausada}" class="mt-2 text-warning small">
+                                                Tienes 
+                                                <strong th:text="${membresia.diasCongelados != null ? membresia.diasCongelados : 0}"></strong>
+                                                días congelados acumulados.
+                                            </p>
+
+                                            <p class="m-turno" th:if="${membresia != null}">
+                                                Turno:
+                                                <strong th:text="${membresia.horarioMembresia.turno}"></strong>
+                                                (<span th:text="${#temporals.format(membresia.horarioMembresia.inicio, 'HH:mm')}"></span>
+                                                - <span th:text="${#temporals.format(membresia.horarioMembresia.fin, 'HH:mm')}"></span>)
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+            </main>
+
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/js/panel.js"></script>
+
+        <div id="toastNotif" class="toast-notif"></div>
+
+    </body>
+</html>

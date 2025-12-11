@@ -1,0 +1,144 @@
+
+#reserva {
+    background: #050507 !important;
+    padding: 6rem 0;
+}
+
+/* ----------- IMAGEN PRINCIPAL ----------- */
+.reservation-image {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    transition: .25s ease;
+}
+
+.reservation-image img {
+    filter: brightness(0.8);
+    transition: .3s ease;
+}
+
+.reservation-image:hover img {
+    filter: brightness(1);
+}
+
+/* ----------- STATS GLASS ----------- */
+.reservation-stats {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 1.8rem 1rem;
+    backdrop-filter: blur(18px);
+    background: rgba(5,5,7,0.55);
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 2rem;
+    color: #EF5350;
+    font-weight: 900;
+    margin-bottom: .25rem;
+}
+
+.stat-text {
+    font-size: .9rem;
+    letter-spacing: .5px;
+    color: #ccc;
+}
+
+/* ----------- CONTENEDOR DE TEXTO ----------- */
+.reservation-content {
+    padding: 2rem;
+    border-radius: 18px;
+    background: rgba(5,5,7,0.45);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.3);
+    transition: .25s ease;
+}
+
+.reservation-content:hover {
+    transform: translateY(-4px);
+}
+
+/* TÍTULO */
+.reservation-content h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 1.5rem;
+}
+
+/* TEXTO */
+.reservation-content p {
+    color: #bfbfbf;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+/* ----------- ITEMS (ICONO + TEXTO) ----------- */
+.option-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.3rem;
+    gap: 1rem;
+}
+
+.option-icon {
+    background: rgba(239, 83, 80, 0.15);
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 1.4rem;
+    color: #EF5350;
+    border: 1px solid rgba(239,83,80,0.25);
+    backdrop-filter: blur(8px);
+    transition: .25s ease;
+}
+
+.option-item:hover .option-icon {
+    background: rgba(239, 83, 80, 0.3);
+    color: #fff;
+}
+
+/* ----------- BOTÓN ----------- */
+.reservation-cta .btn-lg {
+    background: #EF5350;
+    border: none;
+    padding: 14px 28px;
+    font-weight: 700;
+    border-radius: 12px;
+    transition: .25s ease;
+    box-shadow: 0 4px 14px rgba(239,83,80,0.35);
+}
+
+.reservation-cta .btn-lg:hover {
+    background: #C62828;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(239,83,80,0.55);
+}
+
+/* TELEFONO */
+.phone-link {
+    color: #EF5350 !important;
+    font-weight: 700;
+    transition: .25s ease;
+}
+
+.phone-link:hover {
+    color: #ff7373 !important;
+}
+
+/* ----------- RESPONSIVE ----------- */
+@media (max-width: 992px) {
+    .reservation-content {
+        margin-top: 2rem;
+    }
+}

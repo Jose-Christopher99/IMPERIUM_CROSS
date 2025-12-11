@@ -1,0 +1,107 @@
+
+.pricing-card {
+    background: rgba(10, 10, 12, 0.55) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 16px !important;
+    padding: 2.2rem !important;
+    backdrop-filter: blur(14px) !important;
+    color: #fff !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+}
+
+/* Hover */
+.pricing-card:hover {
+    transform: translateY(-10px);
+    background: rgba(18, 18, 22, 0.72) !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+}
+
+/* Título del Plan */
+.pricing-title {
+    font-size: 1.6rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.6px;
+}
+
+/* Precio */
+.pricing-price .amount {
+    font-size: 3.2rem !important;
+    font-weight: 900 !important;
+    color: #EF5350 !important;
+    text-shadow: 0 0 10px rgba(239, 83, 80, 0.35);
+}
+
+.pricing-price .currency,
+.pricing-price .period {
+    color: #ccc !important;
+}
+
+/* Lista de características */
+.pricing-features li {
+    padding: 0.7rem 0 !important;
+    color: #cfcfcf !important;
+    letter-spacing: 0.3px;
+}
+
+.pricing-features i.fa-check {
+    color: #4caf50 !important;
+}
+
+.pricing-features i.fa-times {
+    color: #EF5350 !important;
+}
+
+/* Botón */
+.pricing-card .btn {
+    background: linear-gradient(90deg, #EF5350, #ff6a62) !important;
+    border: none !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    padding: 12px 20px !important;
+    border-radius: 10px !important;
+    margin-top: 1rem;
+    transition: 0.25s ease;
+    box-shadow: 0 0 14px rgba(239, 83, 80, 0.35);
+}
+
+.pricing-card .btn:hover {
+    background: linear-gradient(90deg, #C62828, #e0413b) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(239, 83, 80, 0.55);
+}
+
+/* -----------------------------------------------------
+   🔥 TARJETA DESTACADA (“Más Popular”)
+------------------------------------------------------ */
+
+.pricing-card.featured {
+    border: 2px solid #EF5350 !important;
+    transform: scale(1.04);
+    position: relative;
+    box-shadow: 0 0 25px rgba(239, 83, 80, 0.25);
+}
+
+.pricing-card.featured:hover {
+    transform: translateY(-10px) scale(1.04);
+}
+
+.pricing-badge {
+    background: #EF5350 !important;
+    font-weight: 700 !important;
+    padding: 0.6rem 2rem !important;
+    border-radius: 0 0 12px 12px !important;
+    font-size: 1rem !important;
+}
+
+/* -----------------------------------------------------
+   🔥 RESPONSIVE
+------------------------------------------------------ */
+@media (max-width: 768px) {
+    .pricing-card {
+        padding: 1.6rem !important;
+    }
+    .pricing-price .amount {
+        font-size: 2.6rem !important;
+    }
+}

@@ -1,0 +1,188 @@
+
+/* -------------------------------
+   Animación suave estilo Apple
+-------------------------------- */
+.fade-soft {
+    opacity: 0;
+    animation: fadeSoft .7s cubic-bezier(.25, .1, .25, 1) forwards;
+}
+@keyframes fadeSoft {
+    from { opacity: 0; transform: translateY(10px) scale(.97); filter: blur(4px); }
+    to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+/* Contenedor */
+.dashboard-container {
+    padding: 25px 10px 120px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ======================================================
+   KPI CARDS — Apple Music Minimal Premium
+   ====================================================== */
+.metric-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 20px 26px;
+    border-radius: 22px;
+
+    /* Glass mejorado */
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+
+    /* Borde más Apple */
+    border: 1px solid rgba(255,255,255,0.14);
+
+    /* Sombras más realistas */
+    box-shadow:
+        0 4px 12px rgba(0,0,0,0.45),
+        inset 0 0 0 0.4px rgba(255,255,255,0.25);
+
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 10px 28px rgba(0,0,0,0.50),
+        inset 0 0 0 .5px rgba(255,255,255,0.40);
+}
+
+/* Ícono */
+.metric-card .icon {
+    font-size: 2rem;
+    opacity: .85;
+}
+
+/* Texto */
+.metric-card h5 {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    opacity: .85;
+    letter-spacing: .3px;
+}
+
+.metric-card h2 {
+    margin: 0;
+    margin-top: 2px;
+    font-size: 1.78rem;
+    font-weight: 800;
+    letter-spacing: .4px;
+    opacity: .95;
+}
+
+/* Colores Apple Soft */
+.blue-card   { color:#cfe8ff; border-color:rgba(80,150,255,.45); }
+.green-card  { color:#d5f5d1; border-color:rgba(80,255,120,.45); }
+.yellow-card { color:#fff7c2; border-color:rgba(255,230,90,.45); }
+.red-card    { color:#ffc8c8; border-color:rgba(255,120,120,.45); }
+.purple-card { color:#efd4ff; border-color:rgba(200,120,255,.45); }
+.cyan-card   { color:#cff9ff; border-color:rgba(90,220,255,.45); }
+
+/* ======================================================
+   CHART CARDS — Apple Music Graph Containers
+   ====================================================== */
+.chart-card {
+    padding: 26px 30px;
+    border-radius: 26px;
+
+    background: rgba(255,255,255,0.045);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    /* Profundidad */
+    box-shadow:
+        0 6px 20px rgba(0,0,0,0.5),
+        inset 0 0 0 .5px rgba(255,255,255,0.25);
+
+    transition: all .25s ease;
+}
+
+.chart-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 14px 36px rgba(0,0,0,0.55),
+        inset 0 0 0 .6px rgba(255,255,255,0.32);
+}
+
+/* Título */
+.chart-card h5 {
+    margin-bottom: 18px;
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: .4px;
+    opacity: .92;
+}
+
+/* Mantener tamaño original */
+.chart-card canvas {
+    width: 100% !important;
+    height: 260px !important;
+}
+
+/* Donut más grande pero elegante */
+.chart-card canvas#chartMembresias {
+    height: 480px !important;
+}
+
+/* ======================================================
+   SELECT — Apple Glass Inputs
+   ====================================================== */
+.select-glass {
+    background: rgba(255,255,255,0.06) !important;
+    color: white !important;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(12px) saturate(140%);
+    padding: 10px 14px;
+    transition: .25s ease;
+}
+
+.select-glass:focus {
+    border-color: rgba(80,150,255,0.8);
+    box-shadow: 0 0 0 3px rgba(80,150,255,0.25);
+}
+
+/* ======================================================
+   BOTÓN — Apple Minimal Rounded
+   ====================================================== */
+.btn-glass {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(12px);
+    padding: 12px 16px;
+    color: white;
+    font-weight: 600;
+    border-radius: 14px;
+    transition: .25s ease;
+}
+
+.btn-glass:hover {
+    background: rgba(255,255,255,0.17);
+    transform: translateY(-2px);
+}
+
+/* ============================================================
+   🔧 FIX PARA QUE LOS <option> SE VEAN EN DESPLEGABLES OSCUROS
+   ============================================================ */
+
+.select-glass option {
+    background-color: #1a1a1a !important;   /* Fondo oscuro estilo Apple */
+    color: #ffffff !important;              /* Texto claro */
+    padding: 8px 10px;
+}
+
+/* Hover de la opción seleccionada */
+.select-glass option:hover,
+.select-glass option:checked {
+    background-color: #2b2b2b !important;
+    color: #ffffff !important;
+}

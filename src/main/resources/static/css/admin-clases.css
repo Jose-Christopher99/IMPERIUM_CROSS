@@ -1,0 +1,392 @@
+/* WRAPPER GLOBAL (ocupa todo el ancho disponible) */
+.clases-wrapper {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* Tipografía general */
+.ic-admin-section {
+    padding: 20px 8px 60px;
+    color: #f2f2f2;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/*HEADER*/
+
+.ic-admin-header {
+    border-radius: 26px;
+    padding: 26px 30px;
+
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(22px);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto 32px auto;
+}
+
+.ic-admin-title {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+}
+
+.ic-admin-subtitle {
+    font-size: 0.93rem;
+    opacity: 0.65;
+}
+
+/* Botón principal */
+.ic-admin-main-btn {
+    border-radius: 16px;
+    padding: 10px 20px;
+
+    background: linear-gradient(145deg, #ff5a5f, #c62828);
+    border: none;
+
+    box-shadow: 0 10px 28px rgba(255, 90, 95, 0.35);
+    color: white;
+    font-weight: 600;
+    transition: .25s ease;
+}
+
+.ic-admin-main-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(255, 90, 95, 0.45);
+}
+
+
+/*RESUMEN DE TOTALES*/
+
+.ic-summary-card {
+    border-radius: 24px;
+    padding: 20px 22px;
+
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    width: 100%;
+}
+
+.ic-summary-label {
+    color: #ffffff !important;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.ic-summary-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.ic-summary-pill {
+    margin-top: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Colores */
+.tipo-wod-border      { border-color: #ff8a80c0; }
+.tipo-openbox-border  { border-color: #ffe082d0; }
+.tipo-evento-border   { border-color: #90caf9c0; }
+
+.tipo-wod      { background: #ff8a8040; color: #ff8a80; }
+.tipo-openbox  { background: #ffe08240; color: #ffe082; }
+.tipo-evento   { background: #90caf940; color: #90caf9; }
+
+
+/*CHIPS FILTRO*/
+
+.ic-filter-row {
+    user-select: none;
+    width: 100%;
+    max-width: 1300px;
+    margin: 18px auto;
+}
+
+.ic-filter-chip {
+    padding: 8px 20px;
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: .25s ease;
+}
+
+.ic-filter-chip:hover {
+    background: rgba(255,255,255,0.14);
+    transform: translateY(-3px);
+}
+
+.ic-filter-chip.active {
+    background: linear-gradient(135deg, #ff5a5f, #c62828);
+    box-shadow: 0 10px 26px rgba(255, 90, 95, 0.35);
+    color: white;
+}
+
+
+/*BUSCADOR*/
+
+.ic-search-container {
+    display: flex;
+    align-items: center;
+
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(12px);
+
+    border-radius: 18px;
+    padding: 12px 18px;
+    border: 1px solid rgba(255,255,255,0.12);
+
+    transition: .25s ease;
+
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto 18px auto;
+}
+
+.ic-search-container:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+#ic-search-input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+
+/*SWITCH DE VISTA (OVALADO) */
+
+.ic-view-switch {
+    display: inline-flex;
+    padding: 6px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    backdrop-filter: blur(12px);
+    gap: 6px;
+
+    width: auto;
+}
+
+.ic-view-btn {
+    padding: 8px 20px;
+    border-radius: 999px;
+    background: transparent;
+    color: #eee;
+    border: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: .25s ease;
+}
+
+.ic-view-btn:hover {
+    background: rgba(255,255,255,0.14);
+}
+
+.ic-view-btn.active {
+    background: linear-gradient(135deg, #ff5a5f, #c62828);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(255, 90, 95, 0.35);
+}
+
+
+/*TABLA (FULL WIDTH) */
+
+.ic-table-shell {
+    margin-top: 12px;
+    border-radius: 24px;
+
+    overflow: hidden;
+    background: rgba(255,255,255,0.035);
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 16px 50px rgba(0,0,0,0.45);
+
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* Texto negro */
+.ic-classes-table td,
+.ic-classes-table th,
+.ic-class-name,
+.ic-class-id,
+.ic-date-main,
+.ic-date-sub,
+.ic-coach-name,
+.ic-hour-pill,
+.ic-capacidad-pill,
+.tipo-chip,
+.ic-status-pill {
+    color: #000 !important;
+}
+
+/* Pastillas */
+.ic-hour-pill,
+.ic-capacidad-pill {
+    background: rgba(0,0,0,0.06) !important;
+}
+
+/* Hover */
+.ic-classes-table tbody tr:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+
+/*BOTONES DE ACCIÓN*/
+
+.ic-btn-ghost {
+    border-radius: 999px !important;
+    background: #fff !important;
+    border-color: rgba(0,0,0,0.18) !important;
+}
+
+.ic-btn-ghost i {
+    color: #000 !important;
+}
+
+
+/*FORMULARIO (FULL WIDTH)*/
+
+.ic-form-shell {
+    max-width: 900px;
+    width: 100%;
+
+    border-radius: 30px;
+    padding: 32px;
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+
+    margin: 26px auto;
+}
+
+/* Inputs blancos */
+.ic-form-shell input,
+.ic-form-shell select,
+.ic-input {
+    border-radius: 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #ffffff !important;
+    font-size: 0.95rem;
+}
+
+/* Placeholders blancos suaves */
+.ic-form-shell input::placeholder {
+    color: rgba(255,255,255,0.55) !important;
+}
+
+/* Focus */
+.ic-input:focus {
+    border-color: #ff5a5f;
+    background: rgba(255,255,255,0.08);
+    box-shadow: none !important;
+}
+
+
+/*SELECT APPLE — GLASS + DROPDOWN DARK*/
+
+.ic-form-shell select {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    padding: 10px 14px;
+    backdrop-filter: blur(12px);
+
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='white'><path d='M2 4l5 5 5-5'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 14px;
+}
+
+.ic-form-shell select:hover {
+    background: rgba(255, 255, 255, 0.10) !important;
+}
+
+.ic-form-shell select:focus {
+    border-color: #ff5a5f !important;
+    box-shadow: 0 0 0 2px rgba(255, 90, 95, 0.35);
+}
+
+/* opciones internas */
+.ic-form-shell select option {
+    background: #0d0d0d !important;
+    color: #fff !important;
+}
+
+
+.ic-form-shell select optgroup {
+    background: rgba(255,255,255,0.10) !important;
+    color: #d0d0d0 !important;
+    font-weight: 700;
+    padding: 6px 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-radius: 8px;
+}
+
+/* Opciones dentro del optgroup */
+.ic-form-shell select optgroup option {
+    background: #111 !important;
+    color: #fff !important;
+}
+
+/* Hover */
+.ic-form-shell select optgroup option:hover {
+    background: #222 !important;
+}
+
+
+/* =======================================================
+   RESPONSIVE
+======================================================= */
+
+@media (max-width: 768px) {
+    .ic-admin-header {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .ic-form-shell {
+        padding: 22px;
+    }
+}

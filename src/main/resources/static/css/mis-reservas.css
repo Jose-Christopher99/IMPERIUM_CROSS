@@ -1,0 +1,214 @@
+
+/* Títulos */
+.mr-section-title {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+}
+
+.mr-section-sub {
+    opacity: 0.75;
+    margin-bottom: 28px;
+    font-size: 0.95rem;
+}
+
+
+/* ============================================================
+   AGRUPACIÓN
+   ============================================================ */
+.mr-group-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 22px 0 12px;
+    color: #ff5a5a;
+    opacity: .85;
+}
+
+
+/* ============================================================
+   TARJETA PREMIUM
+   ============================================================ */
+.mr-card {
+    background: rgba(22, 22, 25, 0.72);
+    border-radius: 22px;
+    padding: 22px;
+    border: 1px solid rgba(255,255,255,0.06);
+
+    backdrop-filter: blur(18px);
+    box-shadow: 
+        0 14px 28px rgba(0,0,0,0.55),
+        0 0 0 1px rgba(255,255,255,0.03);
+
+    transition: 
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Glow dinámico refinado (muy Apple) */
+.mr-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at var(--mouse-x) var(--mouse-y),
+        rgba(255, 90, 90, 0.30),
+        transparent 65%
+    );
+    opacity: 0;
+    transition: opacity .35s ease;
+    pointer-events: none;
+}
+
+.mr-card:hover::before {
+    opacity: 1;
+}
+
+.mr-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 100, 100, 0.22);
+    box-shadow:
+        0 20px 40px rgba(255, 80, 80, 0.22),
+        0 0 22px rgba(255, 80, 80, 0.18);
+}
+
+
+/* INFO */
+.mr-title {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.mr-meta {
+    color: #bdbdbd;
+    font-size: 0.85rem;
+    opacity: .8;
+}
+
+
+/* ============================================================
+   BOTONES (Estilo Premium)
+   ============================================================ */
+
+.mr-btn {
+    padding: 8px 15px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: .25s ease;
+}
+
+/* Botón ver detalle */
+.mr-btn-detail {
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.mr-btn-detail:hover {
+    background: rgba(255,255,255,0.12);
+    transform: translateY(-2px);
+}
+
+
+/* Botón cancelar */
+.mr-btn-cancel {
+    background: rgba(255, 70, 70, .15);
+    color: #ff8181;
+    border: 1px solid rgba(255, 70, 70, .35);
+}
+
+.mr-btn-cancel:hover {
+    background: rgba(255, 70, 70, .25);
+    color: #ff9a9a;
+    transform: translateY(-2px);
+}
+
+
+/* ============================================================
+   ANIMACIÓN DE ELIMINACIÓN
+   ============================================================ */
+.mr-remove {
+    animation: fadeOutUp .35s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+
+@keyframes fadeOutUp {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+}
+
+
+/* ============================================================
+   MODAL PREMIUM (coherencia con horarios)
+   ============================================================ */
+#modalDetalleReserva .modal-content {
+    background: rgba(18,18,20,0.95);
+    border-radius: 22px;
+    border: 1px solid rgba(255,255,255,0.09);
+    padding: 10px 5px;
+    backdrop-filter: blur(20px);
+}
+
+#modalDetalleReserva .modal-header,
+#modalDetalleReserva .modal-footer {
+    border-color: rgba(255,255,255,0.08);
+}
+
+#modalDetalleReserva .modal-title {
+    font-weight: 700;
+}
+
+#modalDetalleReserva .modal-body p {
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+
+
+/* ============================================================
+   HOVER PARALLAX EFECTO SUTIL
+   ============================================================ */
+.mr-card:hover {
+    transform: translateY(-6px) scale(1.01);
+}
+
+.mensaje-usuario-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mensaje-usuario {
+    padding: 12px 18px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    opacity: 0.95;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.mensaje-success { background: #2ecc71; }
+.mensaje-error { background: #e74c3c; }
+.mensaje-info { background: #3498db; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}

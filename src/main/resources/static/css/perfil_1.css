@@ -1,0 +1,553 @@
+
+body.perfil-body {
+    background:
+        radial-gradient(circle at 0% 0%, #C6282815 0, transparent 55%),
+        radial-gradient(circle at 100% 0%, #EF535015 0, transparent 55%),
+        radial-gradient(circle at 0% 100%, #C6282810 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, #EF535010 0, #050507 55%);
+    font-family: 'Montserrat', sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    height: auto;
+    overflow-y: scroll; /* 🔥 Scroll global real */
+    overflow-x: hidden;
+    padding-top: 90px;
+    padding-bottom: 160px;
+}
+
+/* Si por alguna razón dashboard-body queda aplicada, la anulamos */
+.dashboard-body.perfil-page {
+    overflow-y: auto !important;
+}
+
+
+/* ============================================
+   CONTENEDOR PRINCIPAL
+   ============================================ */
+.perfil-wrapper {
+    max-width: 920px;
+    margin: 20px auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    overflow: visible !important;
+}
+
+
+/* ============================================
+   TARJETA GLASS
+   ============================================ */
+.perfil-card-glass {
+    background: rgba(20,20,22,0.55);
+    backdrop-filter: blur(20px);
+    border-radius: 26px;
+    padding: 35px 50px;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 55px rgba(0,0,0,0.65);
+    margin-left: auto;
+    margin-right: auto;
+    z-index: 10;
+}
+
+/* Glow suave Apple Music */
+.perfil-card-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(239, 83, 80, 0.20), transparent 60%);
+    filter: blur(60px);
+    opacity: 0;
+    transition: opacity .25s ease;
+    pointer-events: none !important;
+}
+
+.perfil-card-glass:hover::before {
+    opacity: 1;
+}
+
+
+/* ============================================
+   FOTO DE PERFIL
+   ============================================ */
+.perfil-img-wrapper {
+    width: 185px;
+    height: 185px;
+    margin: auto;
+    position: relative;
+    border-radius: 50%;
+    overflow: hidden;
+    background: radial-gradient(circle at 0% 0%, #3e3e3e, #121212);
+    box-shadow:
+        0 0 0 3px rgba(255,255,255,0.06),
+        0 18px 35px rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Imagen */
+.perfil-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Avatar iniciales (2 letras) */
+.perfil-avatar {
+    background: radial-gradient(circle at 0% 0%, #444, #111) !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-transform: uppercase;
+    font-weight: 700;
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.06),
+        0 18px 35px rgba(0, 0, 0, 0.8);
+}
+
+.perfil-avatar-text:hover {
+    transform: scale(1.05);
+    box-shadow:
+        0 22px 55px rgba(255, 0, 0, 0.25),
+        0 0 0 3px rgba(255, 255, 255, 0.12);
+}
+
+/* ============================================
+   BOTÓN PARA SUBIR FOTO (FUERA DEL CÍRCULO)
+   ============================================ */
+.btn-change-photo-right {
+    position: absolute;
+    right: 175px;                 /* Mucho más cerca del borde */
+    top: 50%;
+    transform: translateY(-50%);
+    
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 10px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    backdrop-filter: blur(10px);
+    
+    cursor: pointer;
+    z-index: 30;
+    
+    transition: 0.25s ease;
+    box-shadow:
+        0 4px 15px rgba(0,0,0,0.4),
+        0 0 12px rgba(255,255,255,0.08);
+}
+
+
+.btn-change-photo-right:hover {
+    background: rgba(239, 83, 80, 0.85); /* rojo imperium */
+    border-color: rgba(255,255,255,0.25);
+    box-shadow:
+        0 6px 20px rgba(239,83,80,0.55),
+        0 0 18px rgba(239,83,80,0.45);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.perfil-foto-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-change-photo-right i {
+    opacity: 0.9;
+}
+
+/* ============================================
+   BOTÓN ELIMINAR FOTO
+   ============================================ */
+.btn-delete-photo {
+    background: transparent;
+    border: 1px solid rgba(239,83,80,0.6);
+    padding: 10px 22px;
+    color: #ff6b6b;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.2s;
+    margin-top: 10px;
+}
+
+.btn-delete-photo:hover {
+    background: #EF5350;
+    color: white;
+}
+
+
+/* ============================================
+   FORMULARIO
+   ============================================ */
+.perfil-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    margin-top: 40px;
+    text-align: left;
+}
+
+/* Inputs */
+.perfil-input input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 14px;
+    border-radius: 14px;
+    outline: none;
+    color: white;
+    transition: .25s;
+    font-weight: 500;
+}
+
+.perfil-input input:focus {
+    border: 1px solid #EF5350;
+    box-shadow: 0 0 12px rgba(239, 83, 80, 0.35);
+}
+
+/* Labels */
+.perfil-input label {
+    font-size: 14px;
+    opacity: 0.75;
+    margin-bottom: 6px;
+    display: block;
+    font-weight: 600;
+}
+
+.col-span-2 {
+    grid-column: span 2;
+}
+
+
+/* ============================================
+   BOTÓN GUARDAR
+   ============================================ */
+.btn-save {
+    background: linear-gradient(135deg, #C62828, #EF5350);
+    padding: 15px 36px;
+    font-size: 17px;
+    border-radius: 16px;
+    border: none;
+    font-weight: 700;
+    box-shadow: 0 0 20px rgba(239, 83, 80, 0.45);
+    transition: .25s;
+    color: white;
+    margin-top: 40px;
+}
+
+.btn-save:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(239, 83, 80, 0.75);
+}
+
+
+/* ============================================
+   ESPACIADO ENTRE TARJETAS
+   ============================================ */
+.perfil-card-glass + .perfil-card-glass {
+    margin-top: 70px !important;
+}
+
+
+/* ============================================
+   IC-AVATAR EN NAVBAR
+   ============================================ */
+.ic-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 0% 0%, #444, #111);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    color: white;
+    overflow: hidden;
+    box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.05),
+        0 10px 25px rgba(0, 0, 0, 0.7);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.ic-avatar-large {
+    width: 185px !important;
+    height: 185px !important;
+    font-size: 70px !important;
+}
+
+.dashboard-shell {
+    width: 100% !important;
+}
+
+.perfil-body {
+    overflow-y: auto !important;
+    height: auto !important;
+}
+
+/* Cancelar scroll interno heredado del dashboard */
+.dashboard-main,
+.dashboard-shell,
+.dashboard-body {
+    overflow-y: visible !important;
+    height: auto !important;
+}
+
+/* ============================================
+   🔥 TOAST / NOTIFICACIONES
+============================================ */
+.toast-notif {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    padding: 14px 22px;
+    background: rgba(20,20,22,0.65);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
+    color: white;
+    font-weight: 600;
+    border-radius: 14px;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: all .35s ease;
+    z-index: 9999;
+}
+
+/* ✔ TIPO ÉXITO */
+.toast-notif.success {
+    border-color: rgba(76, 175, 80, 0.55);
+    box-shadow: 0 0 20px rgba(76, 175, 80, .45);
+}
+
+/* ❌ TIPO ERROR */
+.toast-notif.error {
+    border-color: rgba(239,83,80,0.85);
+    box-shadow: 0 0 20px rgba(239,83,80,.45);
+}
+
+/* ==== Estilo contenedor del input ==== */
+.input-pass-wrapper {
+    position: relative;
+}
+
+/* ==== Ícono dentro del input ==== */
+.input-pass-wrapper .toggle-pass {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: rgba(255,255,255,0.65);
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.input-pass-wrapper .toggle-pass:hover {
+    color: #EF5350;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* ===================================================================
+   📱 RESPONSIVE — PERFIL (CELULAR, TABLET, LAPTOP, PC)
+   =================================================================== */
+
+/* ============================
+   🔹 MAX-WIDTH 1200px (LAPTOP)
+   ============================ */
+@media (max-width: 1200px) {
+
+    .perfil-wrapper {
+        max-width: 800px;
+        padding: 0 20px;
+    }
+
+    .perfil-card-glass {
+        padding: 30px 40px;
+    }
+
+    .perfil-grid {
+        gap: 22px;
+    }
+}
+
+
+/* ============================
+   🔹 MAX-WIDTH 992px (TABLET)
+   ============================ */
+@media (max-width: 992px) {
+
+    body.perfil-body {
+        padding-top: 80px;
+        padding-bottom: 120px;
+    }
+
+    .perfil-wrapper {
+        max-width: 700px;
+        padding: 0 20px;
+    }
+
+    .perfil-card-glass {
+        padding: 28px 32px;
+    }
+
+    /* Imagen más proporcional */
+    .perfil-img-wrapper {
+        width: 160px;
+        height: 160px;
+    }
+
+    /* Botón cambiar foto más cercano */
+    .btn-change-photo-right {
+        right: 120px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .perfil-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+}
+
+
+/* ============================================
+   🔹 MAX-WIDTH 768px (TABLET PORTRAIT / MINI)
+   ============================================ */
+@media (max-width: 768px) {
+
+    .perfil-wrapper {
+        max-width: 600px;
+    }
+
+    .perfil-card-glass {
+        padding: 25px 25px;
+        border-radius: 22px;
+    }
+
+    .perfil-img-wrapper {
+        width: 150px;
+        height: 150px;
+    }
+
+    /* Formulario pasa a 1 columna */
+    .perfil-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .col-span-2 {
+        grid-column: span 1 !important;
+    }
+
+    /* Botón subir foto reubicado */
+    .btn-change-photo-right {
+        right: 50%;
+        top: calc(100% + 12px);
+        transform: translateX(50%);
+        width: 42px;
+        height: 42px;
+        z-index: 100;
+    }
+}
+
+
+/* 📸 BOTÓN SUBIR FOTO – FIX DEFINITIVO (MÓVIL) */
+@media (max-width: 576px) {
+
+    .perfil-foto-wrapper {
+        position: relative !important;
+    }
+
+    .perfil-foto-wrapper .btn-change-photo-right {
+        position: absolute !important;
+
+        /* Nueva ubicación */
+        bottom: 0px !important;
+        right: 10px !important;
+
+        /* Anular valores antiguos completamente */
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+
+        width: 40px !important;
+        height: 40px !important;
+
+        z-index: 999 !important;
+    }
+}
+
+
+
+
+/* ============================================
+   🔹 MAX-WIDTH 420px (CELULAR PEQUEÑO)
+   ============================================ */
+@media (max-width: 420px) {
+
+    .perfil-card-glass {
+        padding: 18px 16px;
+    }
+
+    .perfil-img-wrapper {
+        width: 120px;
+        height: 120px;
+    }
+
+    /* Cámara más compacta */
+    .btn-change-photo-right {
+        width: 36px;
+        height: 36px;
+        bottom: 8px !important;
+        right: 8px !important;
+    }
+
+    .btn-save {
+        font-size: 15px;
+        padding: 12px;
+    }
+}
+
+
+/* ============================================
+   🔹 MAX-WIDTH 360px (MUY PEQUEÑO)
+   ============================================ */
+@media (max-width: 360px) {
+    .perfil-card-glass {
+        padding: 15px 12px;
+    }
+
+    .perfil-img-wrapper {
+        width: 105px;
+        height: 105px;
+    }
+
+    .btn-change-photo-right {
+        width: 32px;
+        height: 32px;
+        bottom: 6px !important;
+        right: 6px !important;
+    }
+
+    .btn-save {
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+
+/* 🔥 Asegurar que el botón se posicione relativo a este contenedor */
+.perfil-foto-wrapper {
+    position: relative !important;
+}

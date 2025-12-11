@@ -1,0 +1,198 @@
+
+.login-imperium {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #050507;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    overflow: hidden;
+    position: relative;
+     padding-top: 72px;
+}
+
+/* 🔴 Fondo radiales de tu panel */
+.login-bg {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 0% 0%, #C6282815 0, transparent 55%),
+        radial-gradient(circle at 100% 0%, #EF535015 0, transparent 55%),
+        radial-gradient(circle at 0% 100%, #C6282810 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, #EF535010 0, #050507 55%);
+    z-index: 0;
+}
+
+.login-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    z-index: 10;
+}
+
+/* -------------------------- FORMULARIO IZQUIERDO -------------------------- */
+
+.login-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 70px 110px;
+    max-width: 580px;
+    z-index: 5;
+}
+
+.title {
+    font-size: 2.3rem;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: #9d9d9d;
+    margin-bottom: 38px;
+}
+
+/* INPUTS MINIMAL CON ACENTO ROJO IMPERIUM */
+.input-group-imperium {
+    position: relative;
+    margin-bottom: 34px;
+}
+
+.input-group-imperium input {
+    width: 100%;
+    padding: 12px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #333;
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: .25s;
+}
+
+.input-group-imperium input:focus {
+    border-bottom-color: #EF5350;
+}
+
+.input-group-imperium label {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    color: #777;
+    font-size: 1rem;
+    pointer-events: none;
+    transition: .25s ease;
+}
+
+.input-group-imperium input:focus + label,
+.input-group-imperium input:not(:placeholder-shown) + label {
+    top: -10px;
+    font-size: .78rem;
+    color: #EF5350;
+}
+
+/* Línea animada */
+.underline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, #C62828, #EF5350);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease;
+}
+
+.input-group-imperium input:focus ~ .underline {
+    transform: scaleX(1);
+}
+
+/* Botón ojo */
+.eye-btn {
+    position: absolute;
+    right: 0;
+    top: 8px;
+    color: #777;
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.eye-btn:hover {
+    color: #fff;
+}
+
+/* BOTÓN PRINCIPAL */
+.btn-imperium {
+    width: 100%;
+    padding: 12px 0;
+    background: #EF5350;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 600;
+    margin-top: 8px;
+    transition: .25s ease;
+}
+
+.btn-imperium:hover {
+    background: #C62828;
+    transform: translateY(-2px);
+}
+
+.create-account a {
+    color: #EF5350;
+    text-decoration: none;
+}
+
+.create-account a:hover {
+    text-decoration: underline;
+}
+
+/* -------------------------- LOGO DERECHA -------------------------- */
+
+.login-logo-wrapper {
+    width: 45%;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.login-logo {
+    height: 92%;                      /* combina perfecto con tu imagen vertical */
+    opacity: 0.16;                    /* efecto suave */
+    object-fit: contain;
+    transform: translateX(25px);      /* leve desplazamiento para alinearlo */
+    pointer-events: none;
+    filter: brightness(130%);
+}
+
+/* ALERTS */
+.login-alert {
+    background: rgba(239,83,80,0.12);
+    border: 1px solid #EF5350;
+    color: #ffbebe;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* RESPONSIVE: si se hace muy pequeño, ocultamos el logo */
+@media (max-width: 950px) {
+    .login-logo-wrapper {
+        display: none;
+    }
+
+    .login-box {
+        max-width: 100%;
+        padding: 60px 40px;
+    }
+}

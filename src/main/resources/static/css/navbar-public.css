@@ -1,0 +1,114 @@
+
+/* Wrapper general */
+.ic-public-navbar {
+    background: rgba(10, 10, 12, 0.82);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 14px 0;
+    transition: all .28s ease;
+
+    /* efecto de elevación */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.22);
+}
+
+/* Al hacer scroll ↓ se vuelve más compacto */
+.ic-public-navbar.scrolled {
+    padding: 7px 0;
+    background: rgba(5, 5, 7, 0.92);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+}
+
+/* --------------------------
+   LOGO
+-------------------------- */
+.ic-public-logo {
+    height: 46px;
+    opacity: 0.85;
+    transition: .28s ease;
+    filter: drop-shadow(0 0 4px rgba(255,255,255,0.12));
+}
+
+.ic-public-logo:hover {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* --------------------------
+   LINKS
+-------------------------- */
+.navbar-nav .nav-link {
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    padding: 10px 16px !important;
+
+    color: #d7d7d7 !important;
+    transition: .22s ease;
+    position: relative;
+}
+
+/* Indicador tipo Apple debajo */
+.navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    border-radius: 20px;
+    background: #ff6b6b;
+    transition: .25s ease;
+    opacity: 0;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #fff !important;
+    transform: translateY(-2px);
+}
+
+.navbar-nav .nav-link:hover::after {
+    width: 22px;
+    opacity: 1;
+}
+
+/* --------------------------
+   BOTONES (Ingresar / Registrarse)
+-------------------------- */
+.ic-btn {
+    padding: 7px 18px;
+    margin-left: 14px;
+
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.93rem;
+
+    background: rgba(255, 71, 71, 0.18);
+    border: 1px solid rgba(255, 71, 71, 0.45);
+    color: #ffcccc !important;
+
+    backdrop-filter: blur(6px);
+
+    transition: .25s ease;
+}
+
+.ic-btn:hover {
+    background: rgba(255, 71, 71, 0.32);
+    border-color: rgba(255, 71, 71, 0.6);
+    transform: translateY(-2px);
+    color: #ffffff !important;
+}
+
+/* --------------------------
+   TOGGLER (Versión móvil)
+-------------------------- */
+.navbar-dark .navbar-toggler {
+    border: none;
+    outline: none;
+}
+
+.navbar-dark .navbar-toggler-icon {
+    filter: brightness(1.4);
+}
+

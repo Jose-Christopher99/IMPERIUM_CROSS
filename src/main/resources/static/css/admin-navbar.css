@@ -1,0 +1,142 @@
+/* Navbar principal */
+.ic-panel-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 74px;
+
+    background: rgba(15, 15, 18, 0.55);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+
+    transition: background .35s ease, border-color .35s ease;
+}
+
+.ic-panel-navbar.scrolled {
+    background: rgba(15,15,18,0.78);
+    border-bottom-color: rgba(255,255,255,0.10);
+}
+
+/* Contenido interno */
+.ic-navbar-wrapper {
+    max-width: 1280px;
+    width: 100%;
+    margin: auto;
+    padding: 0 1.8rem;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* LOGO “pill” */
+.admin-logo-pill {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ef5350, #c62828);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #fff;
+    font-size: 1.2rem;
+
+    box-shadow:
+        0 8px 22px rgba(0,0,0,0.35),
+        0 0 0 1px rgba(255,255,255,0.10);
+
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.admin-logo-pill:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 14px 36px rgba(0,0,0,0.5),
+        0 0 0 1px rgba(255,255,255,0.18);
+}
+
+/* TITULOS */
+.admin-title-area {
+    display: flex;
+    flex-direction: column;
+    margin-left: 12px;
+}
+
+.admin-title-main {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: .04em;
+}
+
+.admin-title-sub {
+    font-size: .78rem;
+    color: #cccccc;
+    letter-spacing: .04em;
+}
+
+/* (Logo + textos) wrapper */
+.admin-brand-group {
+    display: flex;
+    align-items: center;
+}
+
+/* Avatar Apple Fitness */
+.ic-avatar {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 999px;
+    overflow: hidden;
+
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.10);
+
+    box-shadow:
+        0 6px 18px rgba(0,0,0,0.5),
+        inset 0 0 0 1px rgba(255,255,255,0.06);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.ic-avatar:hover {
+    transform: scale(1.05);
+    box-shadow:
+        0 10px 28px rgba(0,0,0,0.55),
+        inset 0 0 0 1px rgba(255,255,255,0.15);
+}
+
+.ic-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Logo grande y libre para el navbar admin */
+.imperium-logo-img-admin {
+    height: 44px;   /* Puedes subirlo a 50px si quieres más grande */
+    width: auto;
+    object-fit: contain;
+
+    display: block;
+    filter: brightness(1.15);
+    transition: transform .25s ease;
+}
+
+.imperium-logo-img-admin:hover {
+    transform: scale(1.05);
+}
+

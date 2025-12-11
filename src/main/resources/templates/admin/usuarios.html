@@ -1,0 +1,210 @@
+<div class="usuarios-filtros-wrapper mb-4">
+
+    <div id="ic-alert-box"></div>
+
+    <div class="ic-search-container">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="searchApple" type="text" placeholder="Buscar usuarios..." />
+    </div>
+
+    <div class="ic-chip-row">
+        <span class="ic-chip active" data-filter="todos">Todos</span>
+        <span class="ic-chip" data-filter="ADMIN">Admin</span>
+        <span class="ic-chip" data-filter="COACH">Coach</span>
+        <span class="ic-chip" data-filter="CLIENTE">Cliente</span>
+    </div>
+
+    <select id="filtro-estado" class="form-select filtro-estado-select">
+        <option value="">Todos los estados</option>
+        <option value="1">Activo</option>
+        <option value="0">Inactivo</option>
+    </select>
+
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle" id="tabla-usuarios">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Foto</th>
+                <th>Usuario</th>
+                <th>Correo</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody id="lista-usuarios">
+
+            <tr th:each="u : ${usuarios}"
+                class="fila-usuario"
+                th:data-rol="${u.rol != null ? u.rol.nombreRol : ''}"
+                th:data-estado="${u.estado ? 1 : 0}">
+
+                <td th:text="${u.idUsuario}"></td>
+
+                <td>
+                    <img th:if="${u.persona != null 
+                        and u.persona.fotoPerfil != null 
+                        and !#strings.isEmpty(u.persona.fotoPerfil)}"
+                        th:src="@{'/uploads/perfiles/' + ${u.persona.fotoPerfil}}"
+                        alt="Foto perfil">
+
+                    <img th:if="${u.persona == null 
+                        or u.persona.fotoPerfil == null 
+                        or #strings.isEmpty(u.persona.fotoPerfil)}"
+                        src="/img/default.jpg"
+                        alt="Avatar por defecto">
+                </td>
+
+                <td>
+                    <span class="fw-semibold" th:text="${u.persona?.nombre}"></span>
+                    <span th:text="${u.persona?.apellidoP}"></span>
+                </td>
+
+                <td th:text="${u.correo}"></td>
+
+                <td>
+                    <span class="ic-chip-role"
+                        th:text="${u.rol != null ? u.rol.nombreRol : 'Sin rol'}"></span>
+                </td>
+
+                <td>
+                    <span th:class="'badge ic-badge ' + (${u.estado} ? 'bg-success' : 'bg-danger')"
+                          th:text="${u.estado ? 'Activo' : 'Inactivo'}"></span>
+                </td>
+
+                <td class="text-center">
+                    <button class="btn-action btn-editar-usuario" 
+                            th:data-id="${u.idUsuario}" title="Editar">
+                        <i class="fa-solid fa-pen"></i>
+                    </button>
+
+                    <button class="btn-action btn-toggle-usuario" 
+                            th:data-id="${u.idUsuario}" title="Activar/Desactivar">
+                        <i class="fa-solid fa-ban"></i>
+                    </button>
+
+                    <button class="btn-action btn-eliminar-usuario"
+                            th:data-id="${u.idUsuario}" title="Eliminar">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>
+
+<div class="pagination-container mt-3">
+    <button id="prevPage" class="page-btn">‹</button>
+    <span id="pageNumber">1</span>
+    <button id="nextPage" class="page-btn">›</button>
+</div>
+
+<div class="modal fade" id="modalEditarUsuario" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Usuario</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="formEditarUsuario">
+
+                    <input type="hidden" id="idUsuario">
+                    <input type="hidden" id="idPersona">
+
+                    <h6 class="fw-bold">Datos Personales</h6>
+                    <div class="row">
+
+                        <div class="col-md-6 mb-2">
+                            <label>Documento</label>
+                            <input id="doc" class="form-control">
+                        </div>
+
+                        <div class="col-md-6 mb-2">
+                            <label>Tipo Documento</label>
+                            <select id="tipoDoc" class="form-select">
+                                <option value="DNI">DNI</option>
+                                <option value="CE">Carnet de Extranjería</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <label>Nombre</label>
+                            <input id="nombre" class="form-control">
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <label>Apellido Paterno</label>
+                            <input id="apellidoP" class="form-control">
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <label>Apellido Materno</label>
+                            <input id="apellidoM" class="form-control">
+                        </div>
+
+                        <div class="col-md-6 mb-2">
+                            <label>Teléfono</label>
+                            <input id="telefono" class="form-control">
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <h6 class="fw-bold">Cuenta</h6>
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <label>Correo</label>
+                            <input id="correo" class="form-control">
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <label>Rol</label>
+                            <select id="rol" class="form-select">
+                                <option value="ADMIN">ADMIN</option>
+                                <option value="COACH">COACH</option>
+                                <option value="CLIENTE">CLIENTE</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2 mb-2">
+                            <label>Estado</label>
+                            <select id="estadoUsuario" class="form-select">
+                                <option value="true">Activo</option>
+                                <option value="false">Inactivo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Nueva contraseña (opcional)</label>
+                        <input id="nuevaContrasena" type="password" class="form-control">
+                    </div>
+
+                    <hr>
+
+                    <h6 class="fw-bold">Membresía</h6>
+
+                    <div id="infoMembresia">
+                        <p class="text-muted">Sin membresía activa.</p>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button id="btnPausarMembresia" class="btn btn-warning">Pausar</button>
+                <button id="btnReactivarMembresia" class="btn btn-success" style="display:none;">Reactivar</button>
+                <button id="btnReactivarCuenta" class="btn btn-secondary" style="display:none;">Reactivar cuenta</button>
+                <button id="btnGuardarCambios" class="btn btn-primary">Guardar</button>
+            </div>
+
+        </div>
+    </div>
+</div>

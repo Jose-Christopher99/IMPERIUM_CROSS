@@ -1,0 +1,150 @@
+<div class="dashboard-container">
+
+    <div class="dash-header mb-4 fade-soft">
+        <h2 class="fw-bold text-white">Dashboard General</h2>
+        <p class="text-muted">Resumen del gimnasio y métricas clave</p>
+    </div>
+
+    <div class="row mb-4 fade-soft">
+        <div class="col-md-3">
+            <label class="form-label text-white">Mes</label>
+            <select id="filtroMes" class="form-select select-glass">
+                <option value="">Todos</option>
+                <option value="1">Enero</option>
+                <option value="2">Febrero</option>
+                <option value="3">Marzo</option>
+                <option value="4">Abril</option>
+                <option value="5">Mayo</option>
+                <option value="6">Junio</option>
+                <option value="7">Julio</option>
+                <option value="8">Agosto</option>
+                <option value="9">Septiembre</option>
+                <option value="10">Octubre</option>
+                <option value="11">Noviembre</option>
+                <option value="12">Diciembre</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label text-white">Año</label>
+            <select id="filtroAnio" class="form-select select-glass">
+                <option value="">Todos</option>
+                <script>
+                    const y = new Date().getFullYear();
+                    for (let i = 0; i < 5; i++) {
+                        document.write(`<option value="${y - i}">${y - i}</option>`);
+                    }
+                </script>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label text-white">Categoría</label>
+
+            <select id="filtroCategoria" class="form-select select-glass">
+                <option value="">Todas</option>
+
+                <option th:each="c : ${categorias}"
+                        th:value="${c.idCategoria}"
+                        th:text="${c.nombreCategoria}">
+                </option>
+            </select>
+        </div>
+
+        <div class="col-md-3 d-flex align-items-end">
+            <button id="btnAplicarFiltros" class="btn btn-glass w-100">
+                Aplicar Filtros
+            </button>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+            <div class="metric-card card-apple fade-soft blue-card">
+                <i class="fa-solid fa-users icon"></i>
+                <div>
+                    <h5>Total Usuarios</h5>
+                    <h2 id="m_totalUsuarios">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="metric-card card-apple fade-soft green-card">
+                <i class="fa-solid fa-id-card icon"></i>
+                <div>
+                    <h5>Membresías Activas</h5>
+                    <h2 id="m_activas">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="metric-card card-apple fade-soft yellow-card">
+                <i class="fa-solid fa-pause-circle icon"></i>
+                <div>
+                    <h5>Pausadas</h5>
+                    <h2 id="m_pausadas">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="metric-card card-apple fade-soft red-card">
+                <i class="fa-solid fa-skull icon"></i>
+                <div>
+                    <h5>Vencidas</h5>
+                    <h2 id="m_vencidas">0</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row mt-4 g-4">
+
+        <div class="col-lg-6">
+            <div class="metric-card card-apple fade-soft purple-card">
+                <i class="fa-solid fa-calendar-check icon"></i>
+                <div>
+                    <h5>Reservas Hoy</h5>
+                    <h2 id="m_reservasHoy">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="metric-card card-apple fade-soft cyan-card">
+                <i class="fa-solid fa-wallet icon"></i>
+                <div>
+                    <h5>Ingresos del Mes</h5>
+                    <h2 id="m_ingresosMes">S/ 0.00</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row mt-5 g-4">
+
+        <div class="col-lg-6">
+            <div class="chart-card chart-apple fade-soft">
+                <h5>Membresías — Estado Actual</h5>
+                <canvas id="chartMembresias"></canvas>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="chart-card chart-apple fade-soft">
+                <h5>Ingresos (últimos 6 meses)</h5>
+                <canvas id="chartIngresos"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/js/dashboard-admin.js"></script>

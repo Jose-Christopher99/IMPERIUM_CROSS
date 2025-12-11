@@ -1,0 +1,250 @@
+
+.registro-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #050507;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    overflow: hidden;
+    position: relative;
+    padding-top: 72px; /* navbar */
+}
+
+/* 🔴 Fondo radiales */
+.registro-bg {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 0% 0%, #C6282815 0, transparent 55%),
+        radial-gradient(circle at 100% 0%, #EF535015 0, transparent 55%),
+        radial-gradient(circle at 0% 100%, #C6282810 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, #EF535010 0, #050507 55%);
+    z-index: 0;
+}
+
+.registro-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    z-index: 10;
+}
+
+/* -------------------------- FORMULARIO IZQUIERDO -------------------------- */
+
+.registro-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 50px 90px;
+    max-width: 650px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #EF5350 #222;
+}
+
+/* título y subtítulo */
+.registro-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.registro-subtitle {
+    color: #9d9d9d;
+    margin-bottom: 30px;
+}
+
+/* Secciones internas */
+.section-label {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    margin-top: 25px;
+    padding-left: 8px;
+    border-left: 3px solid #EF5350;
+}
+
+/* INPUTS estilo imperium */
+.input-group-imperium {
+    position: relative;
+    margin-bottom: 28px;
+}
+
+.input-group-imperium input,
+.input-group-imperium select {
+    width: 100%;
+    padding: 12px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #333;
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: .25s;
+}
+
+.input-group-imperium select {
+    padding-left: 0;
+    cursor: pointer;
+}
+
+.input-group-imperium input:focus,
+.input-group-imperium select:focus {
+    border-bottom-color: #EF5350;
+}
+
+/* labels flotantes */
+.input-group-imperium label {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    color: #777;
+    font-size: 1rem;
+    pointer-events: none;
+    transition: .25s ease;
+}
+
+.input-group-imperium input:focus + label,
+.input-group-imperium input:not(:placeholder-shown) + label,
+.input-group-imperium select:focus + label,
+.input-group-imperium select:not([value=""]) + label {
+    top: -10px;
+    font-size: .78rem;
+    color: #EF5350;
+}
+
+/* Línea roja animada */
+.underline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, #C62828, #EF5350);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease;
+}
+
+.input-group-imperium input:focus ~ .underline,
+.input-group-imperium select:focus ~ .underline {
+    transform: scaleX(1);
+}
+
+/* Botón ojo */
+.eye-btn {
+    position: absolute;
+    right: 0;
+    top: 8px;
+    color: #777;
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.eye-btn:hover {
+    color: #fff;
+}
+
+/* BOTÓN REGISTRAR */
+.btn-imperium {
+    width: 100%;
+    padding: 12px 0;
+    background: #EF5350;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: .25s ease;
+}
+
+.btn-imperium:hover {
+    background: #C62828;
+    transform: translateY(-2px);
+}
+
+/* ENLACE LOGIN */
+.goto-login a {
+    color: #EF5350;
+    text-decoration: none;
+}
+
+.goto-login a:hover {
+    text-decoration: underline;
+}
+
+/* ALERTS */
+.registro-alert {
+    background: rgba(239,83,80,0.12);
+    border: 1px solid #EF5350;
+    color: #ffbebe;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+}
+
+/* -------------------------- LOGO DERECHA -------------------------- */
+
+.registro-logo-wrapper {
+    width: 45%;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.registro-logo {
+    height: 90%;
+    opacity: 0.16;
+    object-fit: contain;
+    transform: translateX(25px);
+    pointer-events: none;
+    filter: brightness(130%);
+}
+
+/* RESPONSIVE */
+@media (max-width: 950px) {
+    .registro-logo-wrapper {
+        display: none;
+    }
+
+    .registro-box {
+        max-width: 100%;
+        padding: 50px 40px;
+    }
+}
+
+/* =============================================
+   🔥 SOLO EL MENÚ DESPLEGADO DEL SELECT
+   (Windows, Chrome, Edge y Firefox)
+============================================= */
+
+/* Color de fondo del menú desplegado */
+.input-group-imperium select option {
+    background-color: #0d0d0f !important; /* fondo oscuro */
+    color: #ffffff !important;            /* texto claro */
+}
+
+
+/* Hover en navegadores que lo soportan */
+.input-group-imperium select option:hover {
+    background-color: #222 !important;
+    color: #fff !important;
+}
+
+/* Firefox necesita esta regla adicional */
+@-moz-document url-prefix() {
+    .input-group-imperium select {
+        color: #fff !important;
+        background-color: #0d0d0f !important;
+    }
+}
+

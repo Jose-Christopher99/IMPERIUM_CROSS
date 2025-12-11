@@ -1,0 +1,111 @@
+
+.hero-premium {
+    position: relative;
+    height: 100vh;
+    min-height: 650px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #050507;
+}
+
+/* 📌 Fondo estilo Apple Fitness+ */
+.hero-premium .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('/img/img-carrusel3.jpg'); /* ← tu imagen */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: brightness(45%) saturate(110%);
+    z-index: 0;
+}
+
+/* 📌 Degradados radiales como login / registro */
+.hero-premium::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 0% 0%, #C6282815 0, transparent 55%),
+        radial-gradient(circle at 100% 0%, #EF535015 0, transparent 55%),
+        radial-gradient(circle at 0% 100%, #C6282810 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, #EF535010 0, transparent 55%);
+    z-index: 1;
+}
+
+/* ---------- TEXTOS ---------- */
+
+.hero-title {
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    position: relative;
+    z-index: 5;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: #cfcfcf;
+    margin-top: 1rem;
+    margin-bottom: 2.8rem;
+    max-width: 600px;
+    position: relative;
+    z-index: 5;
+}
+
+/* ---------- BOTONES PREMIUM ---------- */
+
+.btn-hero-primary {
+    padding: 14px 32px;
+    background: #EF5350;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 600;
+    margin-right: 12px;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.btn-hero-primary:hover {
+    background: #C62828;
+    transform: translateY(-2px);
+}
+
+.btn-hero-outline {
+    padding: 14px 32px;
+    border: 2px solid #fff;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.btn-hero-outline:hover {
+    background: #ffffff15;
+    transform: translateY(-2px);
+}
+
+.hero-buttons {
+    position: relative;
+    z-index: 5;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 992px) {
+    .hero-premium {
+        text-align: center;
+    }
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .btn-hero-primary,
+    .btn-hero-outline {
+        margin-right: 0;
+        width: 100%;
+    }
+}

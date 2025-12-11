@@ -1,0 +1,300 @@
+/* ============================================================
+   VARIABLES FLUIDAS
+============================================================ */
+:root {
+    --pad-card: clamp(14px, 2vw, 28px);
+    --pad-table-cell: clamp(10px, 1.4vw, 16px);
+    --fs-table-header: clamp(.8rem, .6rem + .4vw, .95rem);
+    --fs-table-body: clamp(.82rem, .6rem + .5vw, 1rem);
+    --radius-card: clamp(14px, 2vw, 22px);
+
+    --btn-size: clamp(34px, 4vw, 44px);
+    --btn-radius: clamp(10px, 1.6vw, 14px);
+    --btn-icon-size: clamp(.9rem, .7rem + .4vw, 1.2rem);
+
+    --modal-radius: clamp(14px, 1.8vw, 20px);
+    --modal-padding: clamp(14px, 2vw, 26px);
+
+    --k-spacing: clamp(10px, 1.8vw, 18px);
+}
+
+/* ============================================================
+   TARJETA PRINCIPAL
+============================================================ */
+
+.pedidos-card {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    padding: var(--pad-card);
+    border-radius: var(--radius-card);
+    border: 1px solid rgba(255,255,255,0.07);
+    backdrop-filter: blur(14px);
+    box-shadow:
+        0 8px 28px rgba(0,0,0,0.45),
+        inset 0 0 0 1px rgba(255,255,255,0.03);
+
+    margin-top: clamp(12px, 2vw, 22px);
+}
+
+/* ============================================================
+   TABLA
+============================================================ */
+
+.pedidos-table {
+    width: 100%;
+    border-collapse: separate !important;
+    border-spacing: 0 clamp(4px, .8vw, 10px) !important;
+}
+
+.pedidos-table thead tr th {
+    color: #e6e6e6;
+    font-weight: 600;
+    font-size: var(--fs-table-header);
+    letter-spacing: .02em;
+    padding-bottom: clamp(8px, 1vw, 14px);
+    border: none;
+}
+
+.pedidos-table tbody tr {
+    background: rgba(255,255,255,0.03);
+    border-radius: var(--radius-card);
+    transition: .25s ease;
+}
+
+.pedidos-table tbody tr:hover {
+    background: rgba(255,255,255,0.06);
+    transform: translateY(-2px);
+}
+
+.pedidos-table tbody td {
+    border: none;
+    padding: var(--pad-table-cell);
+    color: #f0f0f0;
+    font-size: var(--fs-table-body);
+}
+
+
+/* ============================================================
+   BOTÓN PARA VER DETALLE
+============================================================ */
+
+.ic-btn-detalle {
+    width: var(--btn-size);
+    height: var(--btn-size);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: var(--btn-radius);
+
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.ic-btn-detalle:hover {
+    background: rgba(255,255,255,0.18);
+    transform: scale(1.08);
+}
+
+.ic-btn-detalle i {
+    font-size: var(--btn-icon-size);
+    color: white;
+}
+
+
+/* ============================================================
+   MODAL DETALLE (FLUID)
+============================================================ */
+
+.modal-detalle {
+    padding: 0;
+    border-radius: var(--modal-radius);
+    background: rgba(15,15,17,0.85) !important;
+    border: 1px solid rgba(255,255,255,0.06);
+    backdrop-filter: blur(18px);
+}
+
+/* Encabezado */
+.detalle-header {
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding-bottom: clamp(8px, 1vw, 12px);
+    margin-bottom: clamp(14px, 1.5vw, 22px);
+}
+
+.detalle-header h4 {
+    font-size: clamp(1.1rem, .6rem + 1vw, 1.45rem);
+    font-weight: 700;
+}
+
+.detalle-fecha {
+    font-size: clamp(.75rem, .6rem + .3vw, .9rem);
+    color: #bfbfbf;
+}
+
+/* ============================================================
+   TARJETAS DENTRO DEL MODAL
+============================================================ */
+
+.detalle-card {
+    background: rgba(255,255,255,0.03);
+    padding: clamp(14px, 1.6vw, 22px);
+    border-radius: clamp(12px, 1.4vw, 18px);
+    border: 1px solid rgba(255,255,255,0.05);
+    margin-bottom: clamp(16px, 2vw, 26px);
+
+    box-shadow:
+        0 6px 16px rgba(0,0,0,0.35),
+        inset 0 0 0 1px rgba(255,255,255,0.02);
+}
+
+.detalle-card h5 {
+    font-weight: 600;
+    font-size: clamp(.95rem, .7rem + .5vw, 1.1rem);
+    margin-bottom: clamp(8px, 1vw, 14px);
+    color: #fff;
+}
+
+/* ============================================================
+   ESTADOS
+============================================================ */
+
+.estado-group {
+    display: flex;
+    gap: var(--k-spacing);
+    flex-wrap: wrap;
+}
+
+.estado-btn {
+    padding: clamp(4px, .6vw, 8px) clamp(10px, 1.2vw, 16px);
+    border-radius: clamp(10px, 1.2vw, 14px);
+
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.05);
+    color: #eaeaea;
+
+    font-size: clamp(.75rem, .6rem + .3vw, .9rem);
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+.estado-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.24);
+}
+
+.estado-btn.active {
+    background: #d32f2f;
+    border-color: #e53935;
+    box-shadow: 0 0 12px rgba(211,47,47,0.55);
+}
+
+/* ============================================================
+   TABLA PRODUCTOS
+============================================================ */
+
+.productos-table tbody tr:hover {
+    background: rgba(255,255,255,0.06);
+}
+
+/* ============================================================
+   NOTA
+============================================================ */
+
+.nota-area {
+    background: rgba(255,255,255,0.05) !important;
+    border: 1px solid rgba(255,255,255,0.12) !important;
+    border-radius: clamp(12px, 1.2vw, 16px);
+    color: white !important;
+}
+
+/* ============================================================
+   BOTÓN PDF
+============================================================ */
+
+#btnExportPdf {
+    padding: clamp(10px, 1.4vw, 14px);
+    border-radius: clamp(12px, 1.4vw, 16px);
+    border: 1px solid rgba(255,255,255,0.14) !important;
+    font-weight: 600;
+    transition: .25s ease;
+}
+
+#btnExportPdf:hover {
+    background: rgba(255,255,255,0.12) !important;
+    transform: translateY(-2px);
+}
+
+/* ============================================================
+   MODAL RESPONSIVE REAL (APPLE FLUID)
+============================================================ */
+
+#pedidoModal .modal-dialog {
+    max-width: clamp(320px, 80vw, 780px) !important;
+    margin-top: clamp(60px, 10vw, 100px) !important;
+}
+
+#pedidoModal .modal-content.modal-detalle {
+    border-radius: var(--modal-radius) !important;
+    padding: var(--modal-padding) !important;
+}
+
+#pedidoModal .modal-body {
+    padding: clamp(6px, 1vw, 12px) !important;
+}
+
+/* ============================================================
+   PAGINACIÓN
+============================================================ */
+
+.ic-pagination-box {
+    gap: clamp(8px, 1.5vw, 14px);
+    background: rgba(255,255,255,0.04);
+    padding: clamp(8px, 1vw, 14px) clamp(14px, 2vw, 24px);
+    border-radius: clamp(12px, 1.4vw, 16px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.ic-page-arrow {
+    width: var(--btn-size);
+    height: var(--btn-size);
+    border-radius: var(--btn-radius);
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.ic-page-arrow:hover:not(:disabled) {
+    background: rgba(255,255,255,0.14);
+    transform: translateY(-2px);
+}
+
+.ic-page-arrow:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.ic-page-input {
+    width: clamp(50px, 10vw, 70px);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: clamp(10px, 1vw, 14px);
+    padding: clamp(4px, .8vw, 8px);
+    text-align: center;
+    color: #fff;
+    font-size: clamp(.9rem, .65rem + .4vw, 1.05rem);
+}
+
+.ic-total-pages {
+    color: #bbb;
+    font-size: clamp(.85rem, .6rem + .4vw, 1rem);
+}

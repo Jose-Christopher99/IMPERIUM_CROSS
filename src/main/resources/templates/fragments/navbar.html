@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head></head>
+
+    <body>
+        <header class="ic-panel-navbar" th:fragment="navbar">
+            <div class="ic-navbar-wrapper">
+
+                <div class="ic-navbar-left d-flex align-items-center gap-2">
+                    <a th:href="@{/admin/panel}">
+                        <img th:src="@{/img/logo-texto.png}" alt="Imperium Cross" class="ic-navbar-logo">
+                    </a>
+                </div>
+
+                <div class="ic-navbar-right d-flex align-items-center gap-3">
+
+                    <div class="user-info text-end">
+                        <h6 class="mb-0 text-white fw-semibold"
+                            th:text="${usuario != null ? usuario.persona.nombre : 'Usuario'}">
+                            Usuario
+                        </h6>
+                        
+                        <small class="text-secondary d-block" sec:authorize="hasRole('ADMIN')">Administrador</small>
+                        <small class="text-secondary d-block" sec:authorize="hasRole('REGISTRADOR')">Registrador</small>
+                    </div>
+
+                    <div id="userAvatar" class="ic-avatar">
+                        <img th:if="${usuario != null and usuario.persona.fotoPerfil != null and !#strings.startsWith(usuario.persona.fotoPerfil, 'avatar_')}"
+                             th:src="@{'/uploads/perfiles/' + ${usuario.persona.fotoPerfil} + '?v=' + ${#dates.createNow().time}}"
+                             alt="Avatar" class="avatar-img"/>
+
+                        <span th:if="${usuario != null and #strings.startsWith(usuario.persona.fotoPerfil, 'avatar_')}"
+                              th:text="${usuario.persona.nombre.substring(0,1) + usuario.persona.apellidoP.substring(0,1)}"
+                              class="avatar-text">
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+        </header>
+    </body>
+</html>

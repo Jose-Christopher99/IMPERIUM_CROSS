@@ -1,0 +1,220 @@
+<style>
+    /* Estilos para forzar contraste en modo oscuro */
+    .form-control::placeholder { color: #888 !important; opacity: 1; }
+    .form-label { color: #ccc !important; font-weight: 500; }
+    .form-control, .form-select { background-color: #000 !important; color: #fff !important; border: 1px solid #444; }
+    .form-control:focus, .form-select:focus { background-color: #1a1a1a !important; color: #fff !important; border-color: #e63946; box-shadow: 0 0 0 0.25rem rgba(230, 57, 70, 0.25); }
+    .table { color: #fff !important; }
+    .text-muted { color: #adb5bd !important; }
+</style>
+
+<div class="venta-container p-4">
+
+    <div class="am-header d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold text-white">Venta de Productos</h1>
+            <p class="text-white-50 mb-0">Caja Registradora • Imperium Cross</p>
+        </div>
+    </div>
+
+    <div th:if="${exito}" class="alert alert-success bg-dark text-success border-success fade show">
+        <i class="fa-solid fa-check-circle me-2"></i> <span th:text="${exito}"></span>
+    </div>
+    <div th:if="${error}" class="alert alert-danger bg-dark text-danger border-danger fade show">
+        <i class="fa-solid fa-circle-exclamation me-2"></i> <span th:text="${error}"></span>
+    </div>
+    <div th:if="${mensaje}" class="alert alert-info bg-dark text-info border-info fade show">
+        <i class="fa-solid fa-info-circle me-2"></i> <span th:text="${mensaje}"></span>
+    </div>
+
+    <!-- FORMULARIO PRINCIPAL -->
+    <form th:action="@{/registrador/finalizar}" th:object="${carrito}" method="post">
+
+        <!-- DATOS DEL CLIENTE -->
+        <div class="card bg-dark border-secondary mb-4 shadow-lg">
+            <div class="card-header border-secondary bg-transparent py-3">
+                <h5 class="mb-0 text-white"><i class="fa-solid fa-user me-2 text-primary"></i> Datos del Cliente</h5>
+            </div>
+            <div class="card-body">
+
+                <div class="row g-3">
+
+                    <div class="col-md-2">
+                        <label class="form-label">Tipo Doc.</label>
+                        <select class="form-select" th:field="*{tipoDoc}">
+                            <option value="DNI">DNI</option>
+                            <option value="CE">CE</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Número Documento</label>
+                        <input type="text" th:field="*{documento}" class="form-control" required placeholder="Ej: 70554433">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Nombres</label>
+                        <input type="text" th:field="*{nombre}" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Teléfono</label>
+                        <input type="text" th:field="*{telefono}" class="form-control">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Apellido Paterno</label>
+                        <input type="text" th:field="*{apellidoP}" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Apellido Materno</label>
+                        <input type="text" th:field="*{apellidoM}" class="form-control" required>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CARRITO -->
+        <div class="card bg-dark border-secondary mb-4 shadow-lg">
+            <div class="card-header border-secondary bg-transparent py-3 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 text-white"><i class="fa-solid fa-cart-shopping me-2 text-warning"></i> Carrito de Compras</h5>
+                <span class="badge bg-warning text-dark" th:if="${not #lists.isEmpty(carrito.item)}" th:text="${#lists.size(carrito.item) + ' Items'}"></span>
+            </div>
+
+            <div class="card-body p-0">
+                <div class="table-responsive">
+
+                    <table class="table table-dark table-hover mb-0 align-middle">
+                        <thead class="bg-black text-white">
+                            <tr>
+                                <th class="ps-4">Producto</th>
+                                <th>Precio Unit.</th>
+                                <th>Cantidad</th>
+                                <th>Subtotal</th>
+                                <th class="text-end pe-4">Acción</th>
+                            </tr>
+                        </thead>
+
+                        <tbody class="text-white">
+                            <tr th:each="item, iter : *{item}">
+
+                                <td class="ps-4 fw-bold" th:text="${repoProductos.buscarPorId(item.idProducto).get().nombre}"></td>
+
+                                <td class="text-info">
+                                    S/. <span th:text="${repoProductos.buscarPorId(item.idProducto).get().precioUnitario}"></span>
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-secondary text-white" th:text="${item.cantidad}"></span>
+                                </td>
+
+                                <td class="fw-bold text-success">
+                                    S/. <span th:text="${repoProductos.buscarPorId(item.idProducto).get().precioUnitario * item.cantidad}"></span>
+                                </td>
+
+                                <!-- Hidden inputs -->
+                                <input type="hidden" th:field="*{item[__${iter.index}__].idProducto}">
+                                <input type="hidden" th:field="*{item[__${iter.index}__].cantidad}">
+
+                                <td class="text-end pe-4">
+                                    <form th:action="@{/registrador/quitar/{id}(id=${item.idProducto})}" method="post" style="display:inline;">
+                                        <button class="btn btn-outline-danger btn-sm rounded-circle" title="Eliminar">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(carrito.item)}">
+                                <td colspan="5" class="text-center py-5 text-white-50">
+                                    <i class="fa-solid fa-basket-shopping fa-3x mb-3 opacity-50"></i>
+                                    <p class="mb-0">El carrito está vacío. Agrega productos abajo.</p>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGO Y ENTREGA -->
+        <div class="card bg-dark border-secondary mb-4 shadow-lg">
+            <div class="card-body">
+                
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-3">
+                        <label class="form-label">Método Pago</label>
+                        <select class="form-select" th:field="*{idMetodoPago}" required>
+                            <option th:each="mp : ${metodosPago}" th:value="${mp.idMetodoPago}" th:text="${mp.nombreMetodo}"></option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Método Entrega</label>
+                        <select class="form-select" th:field="*{idMetodoEntrega}">
+                            <option th:each="me : ${metodosEntrega}" th:value="${me.idEntrega}" th:text="${me.tipoEntrega}"></option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Nota Interna</label>
+                        <input type="text" class="form-control" th:field="*{notaInterna}" placeholder="Opcional...">
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-end mt-4 pt-3 border-top border-secondary">
+                    <button type="submit" class="btn btn-success btn-lg px-5 fw-bold" th:disabled="${#lists.isEmpty(carrito.item)}">
+                        <i class="fa-solid fa-check-circle me-2"></i> FINALIZAR VENTA
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </form>
+
+    <!-- AGREGAR PRODUCTO -->
+    <div class="card bg-black border-primary shadow-lg mt-5">
+        <div class="card-body p-4">
+
+            <h5 class="card-title mb-3 text-primary">
+                <i class="fa-solid fa-plus-circle me-2"></i> Añadir Producto
+            </h5>
+
+            <form th:action="@{/registrador/agregar}" method="post" class="row g-3 align-items-end">
+
+                <div class="col-md-8">
+                    <label class="form-label">Producto</label>
+                    <select name="idProducto" class="form-select" required>
+                        <option value="">-- Buscar producto --</option>
+                        <option th:each="prod : ${productosDisponibles}" 
+                                th:value="${prod.idProducto}" 
+                                th:text="${prod.nombre + ' (S/ ' + prod.precioUnitario + ') - Stock: ' + prod.stock }">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Cantidad</label>
+                    <input type="number" name="cantidad" value="1" min="1" class="form-control text-center" required />
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fa-solid fa-cart-plus me-2"></i> Agregar
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

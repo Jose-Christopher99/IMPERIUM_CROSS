@@ -1,0 +1,77 @@
+
+#faq {
+    background: #050507;
+    padding: 6rem 0;
+}
+
+/* Card del acordeón */
+.faq-accordion .accordion-item {
+    background: rgba(10, 10, 12, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px !important;
+    backdrop-filter: blur(12px);
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+    transition: .3s ease;
+}
+
+/* Hover leve */
+.faq-accordion .accordion-item:hover {
+    border-color: rgba(239, 83, 80, 0.25);
+    transform: translateY(-3px);
+}
+
+/* Header */
+.faq-accordion .accordion-button {
+    background: transparent;
+    color: #ffffff;
+    padding: 1.4rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: .3px;
+    transition: all .25s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: none;
+}
+
+/* Quitar borde bootstrap */
+.faq-accordion .accordion-button:focus {
+    box-shadow: none;
+}
+
+/* Cuando se abre */
+.faq-accordion .accordion-button:not(.collapsed) {
+    background: rgba(239, 83, 80, 0.12);
+    color: #EF5350;
+    border-bottom: 1px solid rgba(239, 83, 80, 0.28);
+}
+
+/* Ícono del dropdown */
+.faq-accordion .accordion-button::after {
+    background-image: url("data:image/svg+xml,%3csvg stroke='%23ffffff' fill='%23ffffff' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 011.415.042L8 9.293l4.94-4.94a.5.5 0 11.707.707l-5.5 5.5a.5.5 0 01-.707 0l-5.5-5.5a.5.5 0 010-.707z'/%3e%3c/svg%3e");
+    transform: scale(1.2);
+    transition: .25s ease;
+}
+
+/* Ícono al abrir */
+.faq-accordion .accordion-button:not(.collapsed)::after {
+    background-image: url("data:image/svg+xml,%3csvg stroke='%23EF5350' fill='%23EF5350' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 011.415.042L8 9.293l4.94-4.94a.5.5 0 11.707.707l-5.5 5.5a.5.5 0 01-.707 0l-5.5-5.5a.5.5 0 010-.707z'/%3e%3c/svg%3e");
+    transform: rotate(-180deg) scale(1.2);
+}
+
+/* Cuerpo */
+.faq-accordion .accordion-body {
+    background: rgba(15, 15, 18, 0.55);
+    color: #cfcfcf;
+    line-height: 1.7;
+    padding: 1.6rem;
+    font-size: .95rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Animación de despliegue */
+.accordion-collapse {
+    transition: max-height .35s ease;
+}

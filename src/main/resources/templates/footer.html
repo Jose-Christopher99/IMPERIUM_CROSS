@@ -1,0 +1,78 @@
+<th:block th:fragment="footer">
+
+<footer class="footer" id="footer">
+    <div class="container">
+        <div class="row gy-5">
+
+            <div class="col-lg-4 col-md-6">
+                <h4 class="footer-heading">Imperium Cross</h4>
+                <p>Entrena duro, vive fuerte. Forjamos disciplina, comunidad y resultados.</p>
+
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/ImperiumCross"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/imperiumcross/"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@imperium.cross"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <h4 class="footer-heading">Enlaces</h4>
+                <ul class="footer-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#horarios">Horarios</a></li>
+                    <li><a href="#planes">Planes</a></li>
+                    <li><a href="#entrenadores">Entrenadores</a></li>
+                    <li><a href="#faq">Preguntas Frecuentes</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4 col-md-12">
+                <h4 class="footer-heading">Contacto</h4>
+
+                <p class="mb-2">📍 Lurigancho, Chosica</p>
+
+                <button class="btn-map-imperium mb-3"
+                        type="button"
+                        data-bs-toggle="modal"
+                        data-bs-target="#mapModal">
+                    Ver ubicación en Google Maps
+                </button>
+
+                <p>📞 +51 912 345 678</p>
+                <p>✉ contacto@imperiumcross.com</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2025 Imperium Cross — Todos los derechos reservados.
+        </div>
+    </div>
+</footer>
+
+<div class="modal fade" id="mapModal" tabindex="-1" aria-labelledby="mapModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content map-modal-content">
+
+            <div class="modal-header border-0">
+                <h5 class="modal-title" id="mapModalLabel">Ubicación — Imperium Cross</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body p-0">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d690.0488676031566!2d-76.69649914626976!3d-11.939437053020058!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105ef7cf975a43d%3A0xf85589cc23010665!2sImperium%20Cross!5e0!3m2!1ses-419!2spe!4v1764329446289!5m2!1ses-419!2spe"
+                    width="100%"
+                    height="500"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</th:block>

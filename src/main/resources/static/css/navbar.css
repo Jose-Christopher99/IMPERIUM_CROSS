@@ -1,0 +1,69 @@
+/* === NAVBAR GLASS === */
+.glass-navbar {
+background: rgba(20, 20, 20, 0.5);
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+transition: all 0.3s ease;
+}
+
+.navbar-brand {
+color: #fff !important;
+font-size: 1.3rem;
+letter-spacing: 1px;
+}
+
+.navbar .nav-link {
+color: rgba(255, 255, 255, 0.85);
+font-weight: 500;
+transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+color: #ff3b3f;
+transform: translateY(-2px);
+}
+
+/* === BOTONES DE ACCIÓN === */
+.btn-reserva {
+background: linear-gradient(45deg, #ff3b3f, #c91417);
+border-radius: 20px;
+color: white !important;
+font-weight: 600;
+transition: all 0.3s ease;
+padding: 0.4rem 1rem !important;
+}
+
+.btn-reserva:hover {
+background: linear-gradient(45deg, #ff575a, #d92629);
+box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
+}
+
+/* === NAVBAR SCROLL EFFECT === */
+.navbar.scrolled {
+background: rgba(15, 15, 15, 0.85);
+backdrop-filter: blur(15px);
+padding: 0.4rem 0 !important;
+transition: all 0.3s ease;
+}
+
+/* === LOGO === */
+.logo-navbar {
+transition: transform 0.3s ease;
+}
+.logo-navbar:hover {
+transform: scale(1.05);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 991px) {
+.navbar {
+background: rgba(15, 15, 15, 0.95);
+backdrop-filter: blur(10px);
+}
+.btn-reserva {
+display: block;
+margin-top: 0.5rem;
+text-align: center;
+}
+}

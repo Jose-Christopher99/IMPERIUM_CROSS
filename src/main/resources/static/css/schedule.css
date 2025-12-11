@@ -1,0 +1,135 @@
+
+.premium-tabs .nav-link,
+.premium-tab,
+.nav-pills .nav-link {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 30px !important;
+    padding: 10px 22px !important;
+    margin: 4px !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    backdrop-filter: blur(12px) !important;
+    transition: 0.25s ease !important;
+}
+
+.premium-tabs .nav-link:hover,
+.premium-tab:hover,
+.nav-pills .nav-link:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+    transform: translateY(-3px);
+}
+
+.premium-tabs .nav-link.active,
+.premium-tab.active,
+.nav-pills .nav-link.active {
+    background: #EF5350 !important;
+    border-color: #EF5350 !important;
+    color: #fff !important;
+    box-shadow: 0 0 12px rgba(239, 83, 80, 0.35);
+    transform: translateY(-2px);
+}
+
+/* --------------------------------------
+   🔥 CARD schedule-card (card schedule-card mb-2)
+----------------------------------------- */
+
+.card.schedule-card,
+.schedule-card,
+.card.schedule-card.mb-2 {
+    background: rgba(10, 10, 12, 0.52) !important;   /* vidrio oscuro */
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    border-radius: 16px !important;
+    padding: 1.6rem !important;
+    color: #fff !important;
+    backdrop-filter: blur(14px) !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    transition: 0.25s ease;
+}
+
+.card.schedule-card:hover {
+    background: rgba(18, 18, 22, 0.72) !important;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.45);
+}
+
+/* --------------------------------------
+   🔥 TITULOS Y TEXTOS DENTRO DE LA CARD
+----------------------------------------- */
+
+.schedule-card h4,
+.schedule-card .card-title {
+    color: #fff !important;
+    font-weight: 700;
+    letter-spacing: 0.5px !important;
+    font-size: 1.28rem !important;
+    text-transform: uppercase;
+}
+
+.schedule-card p,
+.schedule-card .card-text {
+    color: #d2d2d2 !important;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+}
+
+/* --------------------------------------
+   🔥 BLOQUE DE LA CLASE (nombre + coach)
+----------------------------------------- */
+
+.schedule-card .schedule-class {
+    border-left: 2px solid rgba(239, 83, 80, 0.38) !important;
+    padding-left: 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+}
+
+.schedule-card .schedule-class p {
+    background: rgba(255, 255, 255, 0.07);
+    padding: 4px 12px;
+    border-radius: 6px;
+    color: #dcdcdc !important;
+    width: fit-content;
+    font-weight: 500;
+    backdrop-filter: blur(6px);
+}
+
+/* --------------------------------------
+   🔥 BOTÓN dentro del card (Reservar)
+----------------------------------------- */
+
+.schedule-card .btn,
+.schedule-action .btn {
+    background: linear-gradient(90deg, #EF5350, #ff6a62) !important;
+    border: none !important;
+    padding: 10px 22px !important;
+    border-radius: 10px !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    transition: all 0.25s ease !important;
+    box-shadow: 0 0 14px rgba(239, 83, 80, 0.35);
+}
+
+.schedule-card .btn:hover {
+    background: linear-gradient(90deg, #C62828, #e0413b) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 0 18px rgba(239, 83, 80, 0.55);
+}
+
+/* --------------------------------------
+   🔥 RESPONSIVE
+----------------------------------------- */
+
+@media (max-width: 900px) {
+    .schedule-card {
+        text-align: center !important;
+    }
+
+    .schedule-card .schedule-class {
+        border-left: none !important;
+        padding-left: 0 !important;
+        align-items: center !important;
+    }
+}

@@ -1,0 +1,155 @@
+
+.prod-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    padding: 16px;
+    display: flex;
+    gap: 16px;
+    transition: .25s ease;
+    cursor: pointer;
+}
+.prod-card:hover {
+    background: rgba(255,255,255,0.12);
+    transform: translateY(-3px);
+}
+
+.prod-card-img img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.18);
+}
+
+.prod-card-info {
+    flex: 1;
+    color: #eee;
+}
+
+.prod-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.prod-cat {
+    font-size: 0.85rem;
+    color: #bfbfbf;
+    margin-bottom: 6px;
+}
+
+/* Precio */
+.prod-price {
+    font-size: 0.9rem;
+    background: rgba(255,255,255,0.18);
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 6px;
+}
+
+/* Promoción */
+.prod-promo {
+    background: rgba(0,122,255,0.25);
+    padding: 3px 8px;
+    font-size: 0.78rem;
+    border-radius: 8px;
+    color: #cde8ff;
+}
+
+.prod-nopromo {
+    color: #999;
+    font-size: 0.78rem;
+}
+
+/* Stock */
+.prod-stock {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.82rem;
+    color: #e8e8e8;
+}
+.prod-stock.low {
+    color: #ff6b6b;
+    font-weight: 600;
+}
+
+/* Estado */
+.prod-status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    margin-left: 6px;
+}
+.prod-status.active {
+    background: rgba(0,255,150,0.25);
+    color: #d8ffe8;
+}
+.prod-status.inactive {
+    background: rgba(255,60,60,0.25);
+    color: #ffdede;
+}
+
+/* Botones */
+.prod-actions .am-action-btn {
+    width: 34px;
+    height: 34px;
+}
+
+/* ============================================================
+   FIX REAL DE IMÁGENES — NO MÁS TAMAÑOS GIGANTES
+============================================================ */
+
+/* CONTENEDOR FIJO */
+.am-img-wrapper {
+    width: 60px !important;
+    height: 60px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden !important;
+    border-radius: 14px;
+    flex-shrink: 0 !important;
+}
+
+/* IMAGEN LISTADO — SIEMPRE 60x60 */
+.am-img {
+    width: 60px !important;
+    height: 60px !important;
+    object-fit: cover !important;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.15);
+    flex-shrink: 0 !important;
+}
+
+/* PREVIEW — SIEMPRE 150x150 */
+.am-img-preview {
+    width: 150px !important;
+    height: 150px !important;
+    object-fit: cover !important;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.12);
+    flex-shrink: 0 !important;
+}
+
+/* ELIMINA REGLAS ERRÓNEAS ANTERIORES */
+.am-img,
+.am-img-preview {
+    max-width: none !important;
+    max-height: none !important;
+}
+
+/* Fondo del desplegable estilo Apple Music */
+.am-select {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.20);
+    border-radius: 12px;
+}
+
+.am-select option {
+    background: #1a1a1f;  /* Fondo del menú desplegable */
+    color: #eee;
+}

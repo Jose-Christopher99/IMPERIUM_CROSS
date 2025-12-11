@@ -1,0 +1,107 @@
+
+.imperium-hero {
+    height: 88vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-top: 82px; /* para navbar */
+    background: #050507;
+    overflow: hidden;
+}
+
+.imperium-radial-bg {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 0% 0%, #C6282815 0, transparent 60%),
+        radial-gradient(circle at 100% 0%, #EF535015 0, transparent 60%),
+        radial-gradient(circle at 0% 100%, #C6282810 0, transparent 60%),
+        radial-gradient(circle at 100% 100%, #EF535010 0, #050507 60%);
+    z-index: 0;
+}
+
+.hero-left {
+    z-index: 2;
+    max-width: 600px;
+}
+
+.hero-title {
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.hero-title span {
+    color: #EF5350;
+}
+
+.hero-subtitle {
+    margin-top: 18px;
+    font-size: 1.2rem;
+    color: #bdbdbd;
+}
+
+.hero-buttons {
+    margin-top: 40px;
+    display: flex;
+    gap: 16px;
+}
+
+/* BOTONES */
+.btn-imperium {
+    padding: 12px 28px;
+    background: #EF5350;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 600;
+    transition: .25s ease;
+}
+
+.btn-imperium:hover {
+    background: #C62828;
+    transform: translateY(-2px);
+}
+
+.btn-imperium-outline {
+    padding: 12px 28px;
+    background: transparent;
+    border: 1px solid #EF5350;
+    border-radius: 6px;
+    color: #EF5350;
+    font-weight: 600;
+    transition: .25s ease;
+}
+
+.btn-imperium-outline:hover {
+    background: #EF5350;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* IMAGEN DERECHA */
+.hero-right {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.hero-face {
+    height: 90%;
+    opacity: 0.16;
+    filter: brightness(130%);
+    transform: translateX(25px);
+    pointer-events: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .hero-right {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: 3.4rem;
+    }
+}

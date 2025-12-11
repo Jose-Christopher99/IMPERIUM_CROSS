@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                
+                <div class="card" style="background-color: #1a1a1a; border: 1px solid #333; color: white;">
+                    <div class="card-header border-bottom border-secondary d-flex justify-content-between align-items-center p-4">
+                        <h3 class="m-0 fw-bold">
+                            <i class="fa-solid fa-id-card me-2 text-danger"></i>
+                            <span th:text="${membresia.idMembresia != null} ? 'Editar Plan' : 'Nuevo Plan'"></span>
+                        </h3>
+                        <a href="#" class="btn btn-outline-light btn-sm load-section" data-url="/admin/planes">
+                            <i class="fa-solid fa-arrow-left"></i> Volver
+                        </a>
+                    </div>
+                    
+                    <div class="card-body p-4">
+                        <form id="formPlan" th:action="@{/admin/planes/guardar}" th:object="${membresia}" method="post">
+                            
+                            <input type="hidden" th:field="*{idMembresia}" />
+
+                            <div class="mb-4">
+                                <label class="form-label text-muted">Nombre del Plan</label>
+                                <input type="text" th:field="*{nombre}" class="form-control bg-dark text-white border-secondary" placeholder="Ej: Plan Mensual Black" required />
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label text-muted">Precio (S/.)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-dark text-white border-secondary">S/.</span>
+                                        <input type="number" step="0.01" th:field="*{precioMembresia}" class="form-control bg-dark text-white border-secondary" placeholder="0.00" required />
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label text-muted">Duración (Días)</label>
+                                    <input type="number" th:field="*{duracionDias}" class="form-control bg-dark text-white border-secondary" placeholder="Ej: 30" required />
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label text-muted">Descripción</label>
+                                <textarea th:field="*{descripcion}" class="form-control bg-dark text-white border-secondary" rows="3" placeholder="Detalles del plan..."></textarea>
+                            </div>
+
+                            <div class="mb-4 form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="estadoSwitch" th:field="*{estado}" checked>
+                                <label class="form-check-label" for="estadoSwitch">Plan Activo</label>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-danger btn-lg">
+                                    <i class="fa-solid fa-save me-2"></i> Guardar Plan
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('formPlan').addEventListener('submit', function(e) {
+            e.preventDefault(); // Evita que la página se recargue (pantalla blanca)
+
+            const form = this;
+            const formData = new FormData(form);
+
+            // Enviamos los datos por AJAX
+            fetch(form.action, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                // Si todo sale bien, simulamos un click en "Volver" para cargar la lista
+                if (response.ok) {
+                    // Buscamos el enlace que cargue la lista de planes y lo activamos manualmente
+                    // Esto usa tu lógica existente de 'load-section'
+                    const container = document.querySelector('.dashboard-content') || document.querySelector('#main-content') || document.body; 
+                    // Nota: Aquí asumo que tu contenedor principal tiene alguna clase o ID. 
+                    // Si no carga, intentemos forzar la recarga del módulo:
+                    
+                    // Opción simple: Buscar y hacer click en un enlace load-section con url /admin/planes
+                    // Pero como estamos dentro del form, mejor inyectamos el HTML de respuesta:
+                    return response.text();
+                }
+            })
+            .then(html => {
+                // Como tu controlador devuelve un redirect:/admin/planes, el 'html' 
+                // que recibimos es la lista de planes (el fragmento).
+                // Buscamos dónde se debe pintar.
+                
+                // Intenta encontrar el contenedor donde se carga el contenido dinámico
+                // (Basado en tus otras páginas, suele ser un div central)
+                const mainContainer = document.querySelector('.dashboard-main') || document.querySelector('main') || document.querySelector('#content-area');
+                
+                if(mainContainer && html) {
+                    mainContainer.innerHTML = html;
+                    
+                    // Reactivar los listeners de tus botones load-section (importante para que los botones nuevos funcionen)
+                    // Si tienes una función global 'initDashboard()', llámala aquí.
+                    // Si no, recargar la página completa es la opción de emergencia:
+                    // window.location.href = "/admin/panel"; (Pero esto te saca a inicio)
+                } else {
+                    // Si no encuentras el contenedor, recarga el sitio (seguro pero lento)
+                    window.location.reload(); 
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    </script>
+
+</body>
+</html>

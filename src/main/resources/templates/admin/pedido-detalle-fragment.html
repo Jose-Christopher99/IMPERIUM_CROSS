@@ -1,0 +1,120 @@
+<div th:fragment="detallePedido">
+
+    <div class="detalle-header">
+        <h4>
+            <i class="fa-solid fa-file-invoice"></i>
+            Pedido #<span th:text="${pedido.idOrden}"></span>
+        </h4>
+        <p class="detalle-fecha">
+            <span th:text="${pedido.fechaVenta}"></span>
+            —
+            <span th:text="${pedido.horaVenta}"></span>
+        </p>
+    </div>
+
+    <div class="detalle-card">
+        <h5><i class="fa-solid fa-user"></i> Cliente</h5>
+
+        <p><strong>Nombre:</strong> <span th:text="${pedido.cliente.nombre + ' ' + pedido.cliente.apellidoP}"></span></p>
+        <p th:if="${pedido.cliente.telefono != null}">
+            <strong>Teléfono:</strong> <span th:text="${pedido.cliente.telefono}"></span>
+        </p>
+        <p><strong>Pago:</strong> <span th:text="${pedido.metodoPago != null ? pedido.metodoPago.nombreMetodo : '—'}"></span></p>
+        <p><strong>Entrega:</strong> <span th:text="${pedido.metodoEntrega != null ? pedido.metodoEntrega.tipoEntrega : '—'}"></span></p>
+    </div>
+
+    <div class="detalle-card">
+        <h5><i class="fa-solid fa-truck-fast"></i> Estado</h5>
+        <div class="estado-group">
+            <button class="estado-btn" data-estado="recibido"
+                    th:classappend="${pedido.estadoDetalle}=='recibido'?' active'">Recibido</button>
+
+            <button class="estado-btn" data-estado="preparando"
+                    th:classappend="${pedido.estadoDetalle}=='preparando'?' active'">Preparando</button>
+
+            <button class="estado-btn" data-estado="listo"
+                    th:classappend="${pedido.estadoDetalle}=='listo'?' active'">Listo</button>
+
+            <button class="estado-btn" data-estado="entregado"
+                    th:classappend="${pedido.estadoDetalle}=='entregado'?' active'">Entregado</button>
+
+            <button class="estado-btn" data-estado="cancelado"
+                    th:classappend="${pedido.estadoDetalle}=='cancelado'?' active'">Cancelado</button>
+        </div>
+    </div>
+
+    <div class="detalle-card">
+        <h5><i class="fa-solid fa-box"></i> Productos</h5>
+
+        <table class="table table-dark table-striped mt-3 productos-table">
+            <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cant.</th>
+                <th>Precio</th>
+                <th>Subtotal</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="d : ${pedido.detalles}">
+                <td th:text="${d.producto.nombre}"></td>
+                <td th:text="${d.cantidad}"></td>
+
+                <td>
+
+                    <span th:if="${d.descuento != null}">
+                        <span style="text-decoration: line-through; color:#999;">
+                            S/ <span th:text="${d.precioOriginal}"></span>
+                        </span>
+                        <br>
+
+                        <span style="color:#ff6b6b; font-weight:700;">
+                            S/ <span th:text="${d.precioUnitario}"></span>
+                        </span>
+
+                        <br>
+                        <small class="text-success">
+                            -<span th:text="${d.descuento}"></span>% descuento
+                        </small>
+                    </span>
+
+                    <span th:if="${d.descuento == null}">
+                        S/ <span th:text="${d.precioUnitario}"></span>
+                    </span>
+                </td>
+
+                <td>
+                    S/
+                    <span th:text="${d.cantidad * d.precioUnitario}"></span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="detalle-card">
+        <h5><i class="fa-solid fa-calculator"></i> Resumen</h5>
+        <p><strong>Total:</strong> S/ <span th:text="${pedido.montoTotal}"></span></p>
+    </div>
+
+    <div class="detalle-card">
+        <h5><i class="fa-solid fa-note-sticky"></i> Notas internas</h5>
+        <textarea id="notaPedido" class="form-control nota-area"
+                  th:text="${pedido.notaInterna}"
+                  rows="3" placeholder="Escribe una nota interna..."></textarea>
+
+        <button class="btn btn-light mt-2"
+                id="btnGuardarNota"
+                th:data-id="${pedido.idOrden}">
+            <i class="fa-solid fa-save"></i> Guardar Nota
+        </button>
+    </div>
+
+    <button class="btn btn-outline-info w-100 mt-3"
+            id="btnExportPdf"
+            th:data-id="${pedido.idOrden}">
+        <i class="fa-solid fa-file-pdf"></i> Descargar PDF
+    </button>
+
+</div>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    </head>
+    <body class="dashboard">
+
+        <nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" th:href="@{/panel}">ImperiumCross</a>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/horarios}">Horarios</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/mis-reservas}">Mis Reservas</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/perfil}">Mi Perfil</a>
+                        </li>
+
+                        <li class="nav-item" sec:authorize="hasAnyRole('ADMIN', 'COACH')">
+                            <a class="nav-link" th:href="@{/admin/panel}" style="color: #ffc107;">
+                                <i class="bi bi-shield-lock"></i> Panel de Administración
+                            </a>
+                        </li>
+                    </ul>
+                    <form th:action="@{/logout}" method="post" class="d-flex">
+                        <button class="btn btn-outline-light" type="submit">Cerrar Sesión</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <div th:fragment="footer-scripts">
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+        </div>
+
+    </body>
+</html>

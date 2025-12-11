@@ -1,0 +1,45 @@
+<h2 class="text-white fw-bold mb-4">Mis Reservas</h2>
+<p class="text-secondary mb-4">
+    Estas son tus clases reservadas. Puedes cancelarlas o ver detalles.
+</p>
+
+<div class="row g-4" id="mis-reservas-container">
+</div>
+
+<div class="modal fade" id="modalDetalleReserva" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-white">
+
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title">Detalle de Reserva</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <p><strong>Clase:</strong> <span id="det-clase"></span></p>
+                <p><strong>Fecha:</strong> <span id="det-fecha"></span></p>
+                <p><strong>Hora:</strong> <span id="det-hora"></span></p>
+                <p><strong>Coach:</strong> <span id="det-coach"></span></p>
+                <p><strong>Tipo:</strong> <span id="det-tipo"></span></p>
+                <p><strong>Capacidad:</strong> <span id="det-capacidad"></span></p>
+            </div>
+
+            <div class="modal-footer border-secondary">
+                <button class="btn btn-danger cancelar-reserva-btn" id="det-btn-cancelar" data-id="">
+                    Cancelar Reserva
+                </button>
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script>
+    setTimeout(() => {
+        if (typeof cargarMisReservas === "function") {
+            cargarMisReservas();
+        }
+    }, 50);
+</script>

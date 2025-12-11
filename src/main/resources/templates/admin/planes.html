@@ -1,0 +1,91 @@
+<div class="container mt-4">
+    
+    <div class="am-header d-flex justify-content-between align-items-end">
+        <div>
+            <h1 class="fw-bold">Planes</h1>
+            <p>Gestión de suscripciones • Imperium Cross</p>
+        </div>
+        <a href="#" class="am-btn-primary load-section" data-url="/admin/planes/nuevo">
+            <i class="fa-solid fa-plus me-2"></i> Nuevo Plan
+        </a>
+    </div>
+
+    <div class="row g-3 mt-2">
+        <h5 class="am-section-title mt-3">Resumen de Planes</h5>
+        
+        <div class="col-md-4" th:each="m : ${membresias}">
+            <div class="prod-card">
+                <div class="prod-card-img d-flex align-items-center justify-content-center" style="background: #2a2a2a;">
+                    <i class="fa-solid fa-id-card fa-3x text-muted"></i>
+                </div>
+                
+                <div class="prod-card-info">
+                    <h4 class="prod-name" th:text="${m.nombre}"></h4>
+                    <p class="prod-cat">Duración: <span th:text="${m.duracionDias}"></span> días</p>
+                    <span class="prod-price">S/. <span th:text="${m.precioMembresia}"></span></span>
+                    <span class="prod-stock">ID: <span th:text="${m.idMembresia}"></span></span>
+                    <span th:class="'prod-status ' + (${m.estado} ? 'active' : 'inactive')"
+                          th:text="${m.estado} ? 'Activo' : 'Inactivo'">
+                    </span>
+
+                    <div class="prod-actions mt-2">
+                        <button class="am-action-btn load-section" 
+                                th:data-url="@{'/admin/planes/editar/' + ${m.idMembresia}}">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                        
+                        <a href="#" 
+                           class="am-action-btn am-danger load-section" 
+                           th:data-url="@{'/admin/planes/eliminar/' + ${m.idMembresia}}"
+                           onclick="return confirm('¿Seguro que deseas eliminar este plan?');">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mt-5 mb-3 text-white">Listado detallado</h3>
+    <table class="am-table mt-2">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre del Plan</th>
+                <th>Duración</th>
+                <th>Precio</th>
+                <th>Descripción</th>
+                <th>Estado</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="m : ${membresias}">
+                <td th:text="${m.idMembresia}"></td>
+                <td><strong th:text="${m.nombre}" class="text-white"></strong></td>
+                <td><i class="fa-regular fa-calendar me-1 text-muted"></i><span th:text="${m.duracionDias}"></span> días</td>
+                <td class="fw-bold text-success">S/. <span th:text="${m.precioMembresia}"></span></td>
+                <td th:text="${m.descripcion}" class="text-muted small"></td>
+                <td>
+                    <span th:class="'am-badge ' + (${m.estado} ? 'bg-success' : 'bg-danger')"
+                          th:text="${m.estado} ? 'Activo' : 'Inactivo'">
+                    </span>
+                </td>
+                
+                <td class="text-end">
+                    <button class="am-action-btn load-section" 
+                            th:data-url="@{'/admin/planes/editar/' + ${m.idMembresia}}">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                    
+                    <a href="#" 
+                       class="am-action-btn am-danger load-section" 
+                       th:data-url="@{'/admin/planes/eliminar/' + ${m.idMembresia}}"
+                       onclick="return confirm('¿Seguro que deseas eliminar este plan?');">
+                        <i class="fa-solid fa-trash"></i>
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

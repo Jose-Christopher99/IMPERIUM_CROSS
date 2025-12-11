@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Cuenta - Imperium Cross</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        /* --- ESTILOS REGISTRO OSCURO --- */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: #0f0f0f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+        }
+
+        .login-container {
+            display: flex;
+            width: 1000px; /* Un poco más ancho para registro */
+            height: 600px; /* Un poco más alto */
+            background: #1a1a1a;
+            border-radius: 15px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            overflow: hidden;
+            border: 1px solid #333;
+            position: relative;
+        }
+
+        /* Lado Izquierdo (Fijo) */
+        .login-left {
+            flex: 0.8; /* Ligeramente más angosto */
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            border-right: 1px solid #333;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .login-left::after {
+            content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 150px; height: 150px; background: #e63946; filter: blur(80px); opacity: 0.15; border-radius: 50%;
+        }
+
+        .brand-logo img { width: 120px; margin-bottom: 20px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.1)); }
+        .brand-title { font-size: 2rem; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 2px; margin: 0; }
+        .brand-subtitle { color: #888; margin-top: 10px; font-size: 0.9rem; text-align: center; }
+
+        /* Lado Derecho (Con Scroll) */
+        .login-right {
+            flex: 1.2;
+            background: #1a1a1a;
+            position: relative;
+            overflow-y: auto; /* IMPORTANTE: Permite scroll si el form es largo */
+            padding: 40px 50px;
+        }
+
+        /* Scrollbar personalizado oscuro */
+        .login-right::-webkit-scrollbar { width: 8px; }
+        .login-right::-webkit-scrollbar-track { background: #1a1a1a; }
+        .login-right::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        .login-right::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        /* Botón Volver */
+        .btn-home {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            color: #666;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 10;
+        }
+        .btn-home:hover { color: #e63946; }
+
+        .login-header h2 { color: white; font-weight: 700; margin-bottom: 5px; font-size: 1.8rem; margin-top: 20px; }
+        .login-header p { color: #666; margin-bottom: 20px; font-size: 0.9rem; }
+
+        .section-label {
+            color: #e63946;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+
+        .input-group-imperium { position: relative; margin-bottom: 25px; }
+
+        .form-control, .form-select {
+            width: 100%; padding: 12px 15px;
+            background: #252525; border: 1px solid #333; border-radius: 8px;
+            color: white; outline: none; font-size: 0.95rem; transition: 0.3s;
+            box-sizing: border-box;
+        }
+        .form-select { appearance: none; cursor: pointer; } /* Quita flecha por defecto */
+        
+        .form-control:focus, .form-select:focus { 
+            border-color: #e63946; background: #2a2a2a; 
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1); 
+        }
+        
+        .form-label { position: absolute; top: -22px; left: 2px; color: #aaa; font-size: 0.8rem; font-weight: 600; }
+        
+        .eye-btn { position: absolute; right: 15px; top: 38px; transform: translateY(-50%); background: none; border: none; color: #666; cursor: pointer; }
+        .eye-btn:hover { color: #e63946; }
+
+        .btn-imperium {
+            width: 100%; padding: 14px; background: linear-gradient(90deg, #d32f2f 0%, #ef5350 100%);
+            border: none; border-radius: 8px; color: white; font-weight: 700; cursor: pointer;
+            margin-top: 20px; transition: transform 0.2s, box-shadow 0.2s; font-size: 1rem;
+        }
+        .btn-imperium:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(211, 47, 47, 0.3); }
+
+        .create-account { margin-top: 25px; text-align: center; font-size: 0.85rem; color: #666; padding-bottom: 20px; }
+        .create-account a { color: #e63946; text-decoration: none; font-weight: 600; }
+        .create-account a:hover { color: #ff6b6b; }
+
+        /* Errores */
+        .text-danger { color: #ff6b6b !important; font-size: 0.8rem; margin-top: 5px; display: block; }
+        .registro-alert {
+            background: rgba(230, 57, 70, 0.1); border: 1px solid #e63946; color: #ffb4b4;
+            padding: 10px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-left">
+            <div class="brand-logo">
+                <img th:src="@{/img/cara supay der blanco line.png}" 
+                     onerror="this.style.display='none'; document.getElementById('backup-icon').style.display='block';" 
+                     alt="Logo">
+                <i id="backup-icon" class="fa-solid fa-dumbbell" style="font-size: 5rem; color: #e63946; display: none; margin-bottom: 20px;"></i>
+            </div>
+            <h1 class="brand-title">IMPERIUM <span style="color: #e63946;">CROSS</span></h1>
+            <p class="brand-subtitle">Comienza tu transformación hoy.</p>
+        </div>
+
+        <div class="login-right">
+            
+            <a href="/" class="btn-home">
+                <i class="fa-solid fa-arrow-left"></i> Inicio
+            </a>
+
+            <div class="login-header">
+                <h2>Crear Cuenta</h2>
+                <p>Completa tus datos para unirte al gimnasio.</p>
+            </div>
+
+            <form th:action="@{/registro}" th:object="${usuario}" method="post" novalidate>
+
+                <div th:if="${#fields.hasErrors()}" class="registro-alert">
+                    <i class="fa-solid fa-circle-exclamation me-2"></i> Corrige los errores marcados.
+                </div>
+
+                <div class="section-label">Datos Personales</div>
+
+                <div class="input-group-imperium">
+                    <label class="form-label">Tipo de documento</label>
+                    <select th:field="*{persona.tipoDoc}" class="form-select">
+                        <option value="" disabled selected>Seleccionar...</option>
+                        <option value="DNI">DNI</option>
+                        <option value="CEX">Carnet de Extranjería</option>
+                    </select>
+                </div>
+
+                <div class="input-group-imperium">
+                    <label class="form-label">Número de documento</label>
+                    <input type="text" th:field="*{persona.documento}" class="form-control" placeholder="Ej: 70554433" />
+                    <span th:if="${errorDni}" class="text-danger" th:text="${errorDni}"></span>
+                </div>
+
+                <div class="row" style="display: flex; gap: 15px;">
+                    <div class="input-group-imperium" style="flex: 1;">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" th:field="*{persona.nombre}" class="form-control" />
+                    </div>
+                    <div class="input-group-imperium" style="flex: 1;">
+                        <label class="form-label">Teléfono</label>
+                        <input type="text" th:field="*{persona.telefono}" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="row" style="display: flex; gap: 15px;">
+                    <div class="input-group-imperium" style="flex: 1;">
+                        <label class="form-label">Apellido Paterno</label>
+                        <input type="text" th:field="*{persona.apellidoP}" class="form-control" />
+                    </div>
+                    <div class="input-group-imperium" style="flex: 1;">
+                        <label class="form-label">Apellido Materno</label>
+                        <input type="text" th:field="*{persona.apellidoM}" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="section-label">Datos de Cuenta</div>
+
+                <div class="input-group-imperium">
+                    <label class="form-label">Correo electrónico</label>
+                    <input type="email" th:field="*{correo}" class="form-control" placeholder="nombre@correo.com" />
+                    <span th:if="${errorCorreo}" class="text-danger" th:text="${errorCorreo}"></span>
+                </div>
+
+                <div class="input-group-imperium">
+                    <label class="form-label">Contraseña</label>
+                    <input type="password" th:field="*{contrasena}" id="regPass" class="form-control" placeholder="••••••••" />
+                </div>
+
+                <div class="input-group-imperium">
+                    <label class="form-label">Confirmar Contraseña</label>
+                    <input type="password" th:field="*{confirmarContrasena}" id="regConfirm" class="form-control" placeholder="••••••••" />
+                </div>
+                
+                <span th:if="${errorPassword}" class="text-danger" th:text="${errorPassword}"></span>
+
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" required id="terms">
+                    <label class="form-check-label text-secondary small" for="terms" style="margin-left: 5px;">
+                        Acepto los <a href="#" style="color: #e63946; text-decoration: none;">términos y condiciones</a>.
+                    </label>
+                </div>
+
+                <button class="btn-imperium">Registrarme</button>
+
+                <p class="create-account">
+                    ¿Ya tienes una cuenta? <a th:href="@{/login}">Inicia sesión</a>
+                </p>
+
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

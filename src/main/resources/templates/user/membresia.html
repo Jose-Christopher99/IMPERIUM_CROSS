@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Mi Membresía | Imperium Cross</title>
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+        <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+        <link rel="stylesheet" th:href="@{/css/membresia.css}">
+
+    </head>
+
+    <body class="memb-body">
+
+        <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+        <div class="memb-bg-overlay"></div>
+
+        <div class="container memb-container py-5">
+
+            <header class="memb-header mb-4 text-center">
+                <p class="memb-kicker">
+                    <i class="bi bi-lightning-charge-fill"></i> Imperium Cross
+                </p>
+
+                <h1 class="memb-title">
+                    Mi <span>Membresía</span>
+                </h1>
+
+                <p class="memb-subtitle">
+                    Gestiona tu acceso, horarios y renovaciones fácilmente.
+                </p>
+            </header>
+
+            <div class="mt-3 text-center">
+
+                <div th:if="${ok}" class="memb-alert memb-alert-success">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    <span th:text="${ok}"></span>
+                </div>
+
+                <div th:if="${err}" class="memb-alert memb-alert-error">
+                    <i class="bi bi-x-circle-fill me-2"></i>
+                    <span th:text="${err}"></span>
+                </div>
+
+            </div>
+
+
+            <section th:if="${membresia == null or !vigente}" class="memb-card-empty">
+                <div class="memb-empty-inner text-center">
+
+                    <span class="badge memb-badge-neutral">
+                        <span th:text="${membresia != null} ? 'Sin membresía activa' : 'Sin membresía'"></span>
+                    </span>
+
+                    <h2 class="memb-empty-title mt-3"
+                        th:text="${membresia != null} ? 'Tu membresía ya no está activa' : 'Aún no tienes una membresía activa'">
+                    </h2>
+
+                    <p class="memb-empty-text" th:if="${membresia != null}">
+                        Tu última membresía
+                        <strong th:text="${membresia.membresia.nombre}"></strong>
+                        finalizó el 
+                        <strong th:text="${#temporals.format(membresia.fechaFin, 'dd/MM/yyyy')}"></strong>.
+                    </p>
+
+                    <p class="memb-empty-text" th:if="${membresia == null}">
+                        Obtén un plan y comienza a entrenar con nosotros.
+                    </p>
+
+                    <a th:href="@{/planes}" class="memb-btn-primary mt-3">
+                        Renovar Membresía <i class="bi bi-arrow-right-short"></i>
+                    </a>
+                </div>
+            </section>
+
+            <section th:if="${membresia != null and vigente}" class="row g-4 memb-layout">
+
+                <div class="col-12 col-lg-7">
+                    <article class="memb-card-main">
+
+                        <div class="memb-card-glow"></div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge"
+                                  th:text="${pausada} ? 'Membresía pausada'
+                                  : (${vigente} ? 'Membresía activa' : 'Membresía vencida')">
+                            </span>
+
+                            <span class="memb-plan-label">
+                                <i class="bi bi-fire me-1"></i>
+                                <span th:text="${membresia.membresia.nombre}">Plan</span>
+                            </span>
+                        </div>
+
+                        <h2 class="memb-plan-title" th:text="${membresia.membresia.nombre}"></h2>
+                        <p class="memb-plan-desc" th:text="${membresia.membresia.descripcion}"></p>
+
+                        <div class="row g-3 memb-info-row">
+                            <div class="col-6">
+                                <div class="memb-info-item">
+                                    <span class="memb-info-label">Inicio</span>
+                                    <span class="memb-info-value"
+                                          th:text="${#temporals.format(membresia.fechaInicio, 'dd/MM/yyyy')}"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="memb-info-item">
+                                    <span class="memb-info-label">Fin</span>
+                                    <span class="memb-info-value"
+                                          th:text="${#temporals.format(membresia.fechaFin, 'dd/MM/yyyy')}"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="memb-info-item">
+                                    <span class="memb-info-label">Días restantes</span>
+                                    <span class="memb-info-value"
+                                          th:text="${diasRestantes} + ' días'"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="memb-info-item">
+                                    <span class="memb-info-label">Duración total</span>
+                                    <span class="memb-info-value"
+                                          th:text="${membresia.membresia.duracionDias} + ' días'"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6" th:if="${pausada}">
+                                <div class="memb-info-item">
+                                    <span class="memb-info-label">Pausada desde</span>
+                                    <span class="memb-info-value"
+                                          th:text="${#temporals.format(membresia.fechaPausa, 'dd/MM/yyyy')}"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6" th:if="${membresia.diasCongelados != null and membresia.diasCongelados > 0}">
+                                <div class="memb-info-item">
+                                    <span class="memb-info-label">Días congelados</span>
+                                    <span class="memb-info-value"
+                                          th:text="${membresia.diasCongelados} + ' días'"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="memb-progress-block mt-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="memb-progress-label">Progreso del ciclo</span>
+
+                                <span class="memb-progress-percent"
+                                      th:with="pct=${(100.0 * diasRestantes) / membresia.membresia.duracionDias}"
+                                      th:text="${#numbers.formatDecimal(100 - pct, 0, 0)} + '%'"></span>
+                            </div>
+
+                            <div class="memb-progress-bar">
+                                <div class="memb-progress-fill"
+                                     th:with="pctUsed=${100 - ((100.0 * diasRestantes) / membresia.membresia.duracionDias)}"
+                                     th:style="'--percent:' + pctUsed"></div>
+                            </div>
+                        </div>
+
+                        <div class="memb-schedule mt-4">
+                            <h3 class="memb-block-title">
+                                <i class="bi bi-clock-history me-1"></i> Horario asignado
+                            </h3>
+                            <p class="memb-schedule-text">
+                                <strong th:text="${membresia.horarioMembresia.turno}"></strong>
+                                ·
+                                <span th:text="${membresia.horarioMembresia.inicio}"></span>
+                                -
+                                <span th:text="${membresia.horarioMembresia.fin}"></span>
+                            </p>
+                        </div>
+
+                        <div class="memb-actions mt-4 d-flex flex-wrap gap-2">
+
+                            <a th:href="@{/planes}" class="memb-btn-primary">
+                                Renovar membresía
+                            </a>
+
+                            <button type="button"
+                                    class="memb-btn-secondary"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalCambiarHorario">
+                                Cambiar horario
+                            </button>
+
+                            <form th:action="@{/mi-membresia/cancelar}" method="post">
+                                <input type="hidden"
+                                       th:if="${membresia != null}"
+                                       name="idMembresia"
+                                       th:value="${membresia.idActivacion}">
+                                <button type="submit" class="memb-btn-danger">
+                                    Cancelar membresía
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </article>
+                </div>
+
+                <div class="col-12 col-lg-5 d-flex flex-column align-items-center gap-4">
+
+                    <aside class="memb-card-side text-center">
+                        <h3 class="memb-side-title mb-3">Detalles de compra</h3>
+
+                        <div class="memb-side-item">
+                            <span class="memb-side-label">Monto pagado</span>
+                            <span class="memb-side-value"
+                                  th:text="'S/ ' + ${#numbers.formatDecimal(membresia.ordenVenta != null ? membresia.ordenVenta.montoTotal : membresia.membresia.precioMembresia, 1, 'POINT', 2, 'POINT')}"></span>
+                        </div>
+
+                        <div class="memb-side-item">
+                            <span class="memb-side-label">Fecha de compra</span>
+                            <span class="memb-side-value"
+                                  th:text="${membresia.ordenVenta != null ? #temporals.format(membresia.ordenVenta.fechaVenta, 'dd/MM/yyyy') : '—'}"></span>
+                        </div>
+                    </aside>
+
+                    <aside class="memb-card-side text-center"
+                           th:if="${historial != null}">
+                        <h3 class="memb-side-title mb-3">Historial de renovaciones</h3>
+
+                        <div class="memb-history-list text-center">
+                            <div class="memb-history-item"
+                                 th:each="item : ${historial}">
+                                <div>
+                                    <span class="memb-history-plan"
+                                          th:text="${item.membresia.nombre}"></span>
+
+                                    <span class="memb-history-dates">
+                                        <span th:text="${#temporals.format(item.fechaInicio, 'dd/MM')}"></span>
+                                        -
+                                        <span th:text="${#temporals.format(item.fechaFin, 'dd/MM')}"></span>
+                                    </span>
+                                </div>
+
+                                <span class="memb-history-amount"
+                                      th:text="'S/ ' + ${#numbers.formatDecimal(
+                                      item.ordenVenta != null ? item.ordenVenta.montoTotal : item.membresia.precioMembresia,
+                                      1, 'POINT', 2, 'POINT'
+                                      )}"></span>
+                            </div>
+                        </div>
+
+                        <p class="memb-history-note">
+                            Últimas renovaciones registradas.
+                        </p>
+                    </aside>
+
+
+                </div>
+
+            </section>
+        </div>
+
+        <div class="modal fade" id="modalCambiarHorario" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <form th:action="@{/mi-membresia/cambiar-horario}" method="post">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title">Cambiar horario</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <div class="modal-body">
+
+                            <select name="idHorario" class="form-select" required>
+                                <option th:each="h : ${horarios}"
+                                        th:value="${h.idHorario}"
+                                        th:text="${h.turno + ' ' + h.inicio + ' - ' + h.fin}">
+                                </option>
+                            </select>
+
+                            <input type="hidden"
+                                   th:if="${membresia != null}"
+                                   name="idMembresia"
+                                   th:value="${membresia.idActivacion}">
+
+                        </div>
+
+                        <div class="modal-footer">
+                            <button class="btn btn-primary" type="submit">Guardar cambio</button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    </body>
+</html>

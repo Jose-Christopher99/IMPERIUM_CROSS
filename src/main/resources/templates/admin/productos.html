@@ -1,0 +1,140 @@
+<div class="container mt-4">
+
+    <div class="am-header d-flex justify-content-between align-items-end">
+        <div>
+            <h1 class="fw-bold">Productos</h1>
+            <p>Gestión de inventario • Imperium Cross</p>
+        </div>
+
+        <a href="#" class="am-btn-primary load-section"
+           data-url="/admin/productos/nuevo">
+            <i class="fa-solid fa-plus me-2"></i> Nuevo Producto
+        </a>
+    </div>
+
+    <div class="row g-3 mt-2">
+        <h5 class="am-section-title mt-3">Resumen visual</h5>
+
+        <div class="col-md-4" th:each="p : ${productos}">
+            <div class="prod-card">
+
+                <div class="prod-card-img">
+                    <img th:if="${p.imagen != null}"
+                         th:src="@{'/uploads/productos/{img}'(img=${p.imagen})}">
+                    <img th:if="${p.imagen == null}"
+                         src="/img/no-image.png">
+                </div>
+
+                <div class="prod-card-info">
+
+                    <h4 class="prod-name" th:text="${p.nombre}"></h4>
+                    <p class="prod-cat" th:text="${p.categoria.nombreCategoria}"></p>
+
+                    <span class="prod-price">
+                        S/. <span th:text="${p.precioUnitario}"></span>
+                    </span>
+
+                    <span th:if="${p.promocion != null}"
+                          class="prod-promo">
+                        -<span th:text="${p.promocion.porcentajeDescto}"></span>% • 
+                        <span th:text="${p.promocion.nombre}"></span>
+                    </span>
+
+                    <span th:if="${p.promocion == null}" class="prod-nopromo">Sin promoción</span>
+
+                    <span class="prod-stock"
+                          th:classappend="${p.stock < 10} ? ' low' : ''">
+                        Stock: <span th:text="${p.stock}"></span>
+                    </span>
+
+                    <span th:class="'prod-status ' + (${p.estado} ? 'active' : 'inactive')"
+                          th:text="${p.estado} ? 'Activo' : 'Inactivo'"></span>
+
+                    <div class="prod-actions mt-2">
+                        <button class="am-action-btn load-section"
+                                th:data-url="@{'/admin/productos/editar/' + ${p.idProducto}}">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+
+                        <button class="am-action-btn am-danger btn-eliminar-producto"
+                                th:data-id="${p.idProducto}">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <h3 class="mt-5 mb-3 text-white">Listado detallado</h3>
+
+    <table class="am-table mt-2">
+        <thead>
+        <tr>
+            <th>Imagen</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Promoción</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Estado</th>
+            <th class="text-end">Acciones</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="p : ${productos}">
+
+            <td>
+                <div class="am-img-wrapper">
+                    <img class="am-img"
+                         th:if="${p.imagen != null}"
+                         th:src="@{'/uploads/productos/{img}'(img=${p.imagen})}">
+                    <img class="am-img"
+                         th:if="${p.imagen == null}"
+                         src="/img/no-image.png">
+                </div>
+            </td>
+
+            <td th:text="${p.nombre}"></td>
+
+            <td th:text="${p.categoria.nombreCategoria}"></td>
+
+            <td>
+                <span th:if="${p.promocion != null}" class="am-badge-info">
+                    <span th:text="${p.promocion.nombre}"></span>
+                    (<span th:text="${p.promocion.porcentajeDescto}"></span>%)
+                </span>
+
+                <span th:if="${p.promocion == null}" class="text-muted">
+                    Sin promoción
+                </span>
+            </td>
+
+            <td>S/. <span th:text="${p.precioUnitario}"></span></td>
+
+            <td th:text="${p.stock}"></td>
+
+            <td>
+                <span th:class="'am-badge ' + (${p.estado} ? 'bg-success' : 'bg-danger')"
+                      th:text="${p.estado} ? 'Activo' : 'Inactivo'"></span>
+            </td>
+
+            <td class="text-end">
+                <button class="am-action-btn load-section"
+                        th:data-url="@{'/admin/productos/editar/' + ${p.idProducto}}">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </button>
+
+                <button class="am-action-btn am-danger btn-eliminar-producto"
+                        th:data-id="${p.idProducto}">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </td>
+
+        </tr>
+        </tbody>
+    </table>
+</div>

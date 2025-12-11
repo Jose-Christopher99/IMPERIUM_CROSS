@@ -1,0 +1,837 @@
+
+:root {
+    --imperium-red: #EF5350;
+    --imperium-dark: #050507;
+    --imperium-gray: #cfcfcf;
+}
+
+/* ======================================================
+   BODY
+====================================================== */
+
+.productos-body {
+    background: radial-gradient(circle at top, #1d1d22 0, #050507 55%);
+    color: #fff;
+    padding-top: 85px !important;
+    min-height: 100vh;
+}
+
+/* ======================================================
+   HERO
+====================================================== */
+
+.productos-hero {
+    padding: 4rem 0 2.5rem;
+}
+
+.productos-hero-kicker {
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    font-size: 0.78rem;
+    color: #b3b3b3;
+    margin-bottom: .5rem;
+}
+
+.productos-hero-title {
+    font-size: 2.6rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+}
+
+.productos-hero-subtitle {
+    max-width: 520px;
+    color: #bfbfbf;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.productos-hero-tags {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+.hero-tag {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    border: 1px solid rgba(255,255,255,.16);
+    background: rgba(255,255,255,0.04);
+}
+
+/* ======================================================
+   CARRUSEL — APPLE MUSIC PRO
+====================================================== */
+
+.apple-carousel-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 10px 0;
+}
+
+.apple-carousel-track {
+    display: flex;
+    gap: 20px;
+    scroll-snap-type: x mandatory;
+    overflow-x: auto;
+    padding: 10px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-behavior: smooth;
+}
+
+.apple-carousel-track::-webkit-scrollbar { display: none; }
+
+.apple-carousel-item {
+    flex: 0 0 70%;
+    scroll-snap-align: center;
+    display: flex;
+    justify-content: center;
+}
+
+@media (min-width: 992px) {
+    .apple-carousel-item {
+        flex: 0 0 100%;
+    }
+}
+
+.apple-hero-card {
+    width: 260px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 22px;
+    padding: 18px;
+    backdrop-filter: blur(22px);
+    transition: .3s ease;
+}
+
+.apple-hero-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    background: rgba(255,255,255,0.10);
+}
+
+.apple-hero-img {
+    width: 100%;
+    height: 170px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.apple-hero-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .35s;
+}
+
+.apple-hero-card:hover img {
+    transform: scale(1.06);
+}
+
+.apple-hero-info h4 {
+    font-size: 1rem;
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+.apple-hero-info .price {
+    font-size: 1.2rem;
+    color: var(--imperium-red);
+    font-weight: 800;
+}
+
+.apple-carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 50%;
+    padding: 10px 14px;
+    cursor: pointer;
+    color: white;
+    z-index: 20;
+    transition: .2s ease;
+}
+
+.apple-carousel-btn:hover {
+    background: rgba(255,255,255,0.20);
+}
+
+.apple-carousel-btn.left { left: -12px; }
+.apple-carousel-btn.right { right: -12px; }
+
+@media (max-width: 576px) {
+    .apple-carousel-btn.left { left: 5px; }
+    .apple-carousel-btn.right { right: 5px; }
+}
+
+/* ======================================================
+   CONTENIDO PRINCIPAL
+====================================================== */
+
+.productos-main {
+    padding-bottom: 4rem;
+}
+
+/* ======================================================
+   FILTROS — APPLE MUSIC FINAL
+====================================================== */
+
+.productos-filtros {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+/* 🔍 Buscador Apple */
+.search-apple {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(40,40,48,0.90);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 8px 14px 8px 36px;
+    border-radius: 14px;
+    backdrop-filter: blur(18px);
+    min-width: 220px;
+}
+
+.search-apple i {
+    position: absolute;
+    left: 12px;
+    color: #bababa;
+    font-size: .9rem;
+}
+
+.search-apple input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    width: 180px;
+    font-size: .9rem;
+}
+
+.search-apple input::placeholder {
+    color: #9e9e9e;
+}
+
+/* 🔽 Select Apple */
+.filtro-apple {
+    background: rgba(40,40,48,0.96);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 8px 12px;
+    border-radius: 14px;
+    color: white;
+    backdrop-filter: blur(18px);
+    font-size: .9rem;
+    min-width: 160px;
+    appearance: none;
+    transition: .25s;
+}
+
+.filtro-apple:focus {
+    border-color: var(--imperium-red);
+    outline: none;
+}
+
+.filtro-apple option {
+    background-color: #1b1b21;
+    color: #ffffff;
+}
+
+/* ======================================================
+   GRID — TARJETAS APPLE
+====================================================== */
+
+.producto-card-apple {
+    position: relative;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 16px;
+    backdrop-filter: blur(25px);
+    transition: 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    opacity: 0;
+    transform: translateY(10px);
+    cursor: pointer;
+}
+
+.producto-card-apple.card-loaded {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.producto-card-apple:hover {
+    background: rgba(255,255,255,0.10);
+    transform: translateY(-4px);
+}
+
+.producto-img-wrapper {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.producto-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: .35s;
+}
+
+.producto-card-apple:hover .producto-img {
+    transform: scale(1.06);
+}
+
+.producto-categoria {
+    font-size: .78rem;
+    color: #bdbdbd;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+}
+
+.producto-nombre {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: white;
+    margin-top: 4px;
+}
+
+.producto-stock-text {
+    font-size: 0.8rem;
+    color: #aaaaaa;
+    margin-top: 4px;
+}
+
+/* Badge */
+.producto-stock-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(0,0,0,0.9);
+    color: #ffb3b3;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    letter-spacing: .08em;
+    border: 1px solid rgba(255,255,255,0.25);
+    z-index: 6;
+}
+
+.producto-card-apple.producto-sin-stock {
+    opacity: 0.65;
+}
+
+/* Precios */
+.precio-desc {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--imperium-red);
+}
+
+.precio-original {
+    text-decoration: line-through;
+    color: #888;
+    margin-left: 6px;
+    font-size: .9rem;
+}
+
+.precio-normal {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--imperium-red);
+}
+
+/* Botón Agregar */
+.producto-btn-apple {
+    width: 100%;
+    padding: 10px;
+    background: #fff;
+    color: #000;
+    border-radius: 12px;
+    font-weight: 600;
+    margin-top: auto;
+    transition: .25s ease;
+    border: none;
+}
+
+.producto-btn-apple:hover {
+    background: #dcdcdc;
+}
+
+/* Favoritos */
+.fav-icon {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 1.25rem;
+    cursor: pointer;
+    background: rgba(0,0,0,.45);
+    border-radius: 999px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,.18);
+    z-index: 7;
+}
+
+.fav-icon i {
+    color: #f5f5f5;
+    transition: .3s ease;
+}
+
+.fav-icon.active i {
+    color: var(--imperium-red);
+    transform: scale(1.1);
+}
+
+/* ======================================================
+   CARRITO FLOAT BUTTON
+====================================================== */
+
+.cart-floating {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: rgba(14,14,18,0.92);
+    border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(18px);
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 1.7rem;
+    cursor: pointer;
+    transition: .25s ease;
+    z-index: 999;
+}
+
+.cart-floating:hover {
+    transform: scale(1.07) translateY(-2px);
+    background: rgba(24,24,30,0.98);
+}
+
+.cart-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: var(--imperium-red);
+    color: white;
+    font-size: .7rem;
+    padding: 3px 6px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.add-to-bag-animation {
+    position: fixed;
+    bottom: 80px;
+    right: 80px;
+    font-size: 2.4rem;
+    color: var(--imperium-red);
+    opacity: 1;
+    transform: scale(1);
+    transition: .6s ease;
+    z-index: 2000;
+}
+
+.add-to-bag-animation.go {
+    transform: translate(-100px, -140px) scale(0.1);
+    opacity: 0;
+}
+
+/* ======================================================
+   SIDEBAR CARRITO
+====================================================== */
+
+.sidebar-carrito {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 420px;
+    max-width: 100%;
+    height: 100vh;
+    background: rgba(12,12,14,0.97);
+    backdrop-filter: blur(20px);
+    border-left: 1px solid rgba(255,255,255,0.12);
+    transition: .35s ease;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-carrito.open {
+    right: 0;
+    opacity: 1;
+    transition: transform .35s cubic-bezier(.18,.89,.32,1.28),
+                opacity .25s ease;
+}
+
+body.cart-open::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(6px);
+    background: rgba(0,0,0,.25);
+    z-index: 1500;
+    animation: fadeInBg .25s ease;
+}
+
+@keyframes fadeInBg {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.sidebar-carrito-header {
+    padding: 18px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.sidebar-carrito-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px 20px;
+}
+
+.sidebar-carrito-footer {
+    padding: 16px 20px 20px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    background: rgba(5,5,7,0.95);
+}
+
+/* ======================================================
+   ITEM DEL CARRITO
+====================================================== */
+
+.carrito-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all .3s ease;
+}
+
+.carrito-item.show-item {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.carrito-img-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.04);
+}
+
+.carrito-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carrito-info {
+    flex: 1;
+}
+
+.carrito-info .nombre {
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.cantidad-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.cantidad-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.cantidad-btn:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+.cantidad-number {
+    font-size: .9rem;
+    color: #ddd;
+}
+
+.carrito-precio {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.carrito-precio span {
+    font-weight: 700;
+}
+
+.carrito-precio button {
+    background: none;
+    border: none;
+    color: #eee;
+    cursor: pointer;
+    font-size: 0.85rem;
+    opacity: .7;
+}
+
+.carrito-precio button:hover {
+    opacity: 1;
+}
+
+/* ======================================================
+   TOAST IMPERIUM
+====================================================== */
+
+.toast-imperium {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    background: rgba(15,15,18,0.96);
+    border-radius: 14px;
+    padding: 10px 16px;
+    color: #fff;
+    font-size: 0.85rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: all .25s ease;
+    border: 1px solid rgba(255,255,255,0.16);
+    z-index: 3000;
+}
+
+.toast-imperium.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ======================================================
+   CHECKOUT MODAL
+====================================================== */
+
+.checkout-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+}
+
+.checkout-overlay.open {
+    display: flex;
+}
+
+.checkout-modal {
+    width: 420px;
+    max-width: calc(100% - 32px);
+    background: rgba(15,15,18,0.97);
+    border-radius: 22px;
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.checkout-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+}
+
+.checkout-header h5 {
+    font-size: 1rem;
+    margin: 0;
+}
+
+.checkout-close {
+    background: none;
+    border: none;
+    color: #eee;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.checkout-body {
+    padding: 14px 18px 10px;
+    max-height: 65vh;
+    overflow-y: auto;
+}
+
+.checkout-footer {
+    padding: 10px 18px 14px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.checkout-resumen {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.92rem;
+}
+
+.checkout-section {
+    margin-top: 10px;
+    margin-bottom: 8px;
+}
+
+.checkout-section h6 {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #bdbdbd;
+}
+
+.checkout-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.checkout-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.option-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.04);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: .2s ease;
+    color: #f5f5f5;
+}
+
+.option-pill i {
+    font-size: 0.9rem;
+}
+
+.checkout-option input:checked + .option-pill {
+    border-color: var(--imperium-red);
+    background: rgba(239,83,80,0.16);
+}
+
+.checkout-extra {
+    margin-top: 8px;
+    font-size: 0.8rem;
+}
+
+.checkout-hint {
+    font-size: 0.8rem;
+    color: #cfcfcf;
+    margin-bottom: 0;
+}
+
+.form-label-sm {
+    display: block;
+    font-size: 0.75rem;
+    margin-bottom: 2px;
+    color: #cccccc;
+}
+
+.checkout-input {
+    background-color: #15151a !important;
+    border-color: rgba(255,255,255,0.12) !important;
+    color: #f5f5f5 !important;
+}
+
+.checkout-input::placeholder {
+    color: #777 !important;
+}
+
+.checkout-input:focus {
+    box-shadow: none;
+    border-color: var(--imperium-red) !important;
+}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media (max-width: 992px) {
+    .productos-hero {
+        padding-top: 3rem;
+    }
+}
+
+/* ======================================================
+   BADGE DE DESCUENTO — NUEVO
+====================================================== */
+
+.producto-descuento-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--imperium-red);
+    color: #fff;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    letter-spacing: .06em;
+    z-index: 7;
+    border: 1px solid rgba(0,0,0,0.25);
+    box-shadow: 0 0 12px rgba(0,0,0,0.35);
+}
+
+/* Ajuste: si el producto también está sin stock, el badge de descuento baja un poco */
+.producto-card-apple.producto-sin-stock .producto-descuento-badge {
+    top: 40px;
+    opacity: 0.75;
+}

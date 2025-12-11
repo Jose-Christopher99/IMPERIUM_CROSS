@@ -1,0 +1,174 @@
+<div th:fragment="contenidoFormClase">
+
+    <div class="ic-form-shell mx-auto glow-item">
+
+        <div class="ic-form-header d-flex justify-content-between align-items-center mb-3 glow-item">
+            <div>
+                <h2 class="ic-form-title"
+                    th:text="${clase.id != null ? 'Editar Clase' : 'Nueva Clase'}">
+                </h2>
+                <p class="ic-form-subtitle mb-0">
+                    Define el WOD, Open Box o Evento y los detalles de la sesión.
+                </p>
+            </div>
+
+            <span class="ic-form-badge glow-item">
+                Imperium&nbsp;Cross
+            </span>
+        </div>
+
+        <form id="form-clase"
+              action="/admin/clases/guardar"
+              method="post"
+              class="mt-3">
+
+            <input type="hidden" th:field="${clase.id}"/>
+
+            <div class="mb-3 glow-item">
+                <label class="form-label ic-label">Nombre de la clase</label>
+                <input th:field="${clase.nombre}"
+                       type="text"
+                       class="form-control ic-input glow-item"
+                       placeholder="Ej. WOD Infernal - Full Body"
+                       required>
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3 glow-item">
+                    <label class="form-label ic-label">Fecha</label>
+
+                    <input th:field="${clase.fecha}"
+                           th:value="${clase.fecha != null ? #temporals.format(clase.fecha, 'yyyy-MM-dd') : ''}"
+                           type="date"
+                           class="form-control ic-input glow-item"
+                           required>
+                </div>
+
+                <div class="col-md-6 mb-3 glow-item">
+                    <label class="form-label ic-label">Tipo de clase</label>
+
+                    <select th:field="${clase.tipo}"
+                            class="form-select ic-input glow-item"
+                            required>
+                        <option value="">Seleccionar tipo</option>
+
+                        <option th:each="t : ${tipos}"
+                                th:value="${t.name()}"
+                                th:text="${t.name()}">
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3 glow-item">
+                    <label class="form-label ic-label">Horario</label>
+
+                    <select th:field="${clase.horaInicio}"
+                            class="form-select ic-input glow-item"
+                            required>
+
+                        <option value="">Seleccionar horario</option>
+
+                        <optgroup label="Lunes a Viernes">
+                            <option th:each="b : ${bloques}"
+                                    th:if="${b[2] == 'LV'}"
+                                    th:value="${b[0]}"
+                                    th:selected="${clase.horaInicio != null and clase.horaInicio.toString() == b[0]}"
+                                    th:text="${b[0] + ' - ' + b[1]}">
+                            </option>
+                        </optgroup>
+
+                        <optgroup label="Sábado">
+                            <option th:each="b : ${bloques}"
+                                    th:if="${b[2] == 'SAB'}"
+                                    th:value="${b[0]}"
+                                    th:selected="${clase.horaInicio != null and clase.horaInicio.toString() == b[0]}"
+                                    th:text="${b[0] + ' - ' + b[1]}">
+                            </option>
+                        </optgroup>
+
+                        <optgroup label="Domingo">
+                            <option th:each="b : ${bloques}"
+                                    th:if="${b[2] == 'DOM'}"
+                                    th:value="${b[0]}"
+                                    th:selected="${clase.horaInicio != null and clase.horaInicio.toString() == b[0]}"
+                                    th:text="${b[0] + ' - ' + b[1]}">
+                            </option>
+                        </optgroup>
+
+                    </select>
+
+                    <small class="text-muted ic-help">
+                        El fin se calculará automáticamente.
+                    </small>
+                </div>
+
+                <div class="col-md-6 mb-3 glow-item">
+                    <label class="form-label ic-label">Coach a cargo</label>
+
+                    <select th:field="${clase.entrenadorId}"
+                            class="form-select ic-input glow-item"
+                            required>
+                        <option value="">Seleccionar coach</option>
+
+                        <option th:each="c : ${coaches}"
+                                th:value="${c.idUsuario}"
+                                th:selected="${clase.entrenadorId != null and clase.entrenadorId == c.idUsuario}"
+                                th:text="${c.persona.nombre + ' ' + c.persona.apellidoP}">
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3 glow-item">
+                    <label class="form-label ic-label">Capacidad</label>
+
+                    <input th:field="${clase.capacidad}"
+                           type="number"
+                           min="1"
+                           class="form-control ic-input glow-item"
+                           placeholder="Ej. 15"
+                           required>
+                </div>
+
+                <div class="col-md-6 mb-3 d-flex align-items-end glow-item">
+                    <div class="form-check ic-switch">
+                        <input th:field="${clase.estado}"
+                               type="checkbox"
+                               class="form-check-input"
+                               id="estadoClaseCheck">
+
+                        <label class="form-check-label" for="estadoClaseCheck">
+                            Clase activa
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-4 d-flex justify-content-between">
+
+                <button type="button"
+                        class="btn ic-btn-secondary"
+                        onclick="cargarContenido('/admin/clases/view')">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn ic-btn-primary">
+                    <i class="fa-solid fa-floppy-disk"></i>&nbsp; Guardar
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

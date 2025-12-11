@@ -1,0 +1,277 @@
+
+/* ==========================================
+   🧩 SPACING GLOBAL (más aire)
+========================================== */
+.usuarios-filtros-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 22px;         
+    flex-wrap: wrap;
+
+    margin-bottom: 24px;
+    padding: 14px 6px;
+}
+
+/* ----------------------------------------------
+   🔍 SEARCH (Apple Music)
+---------------------------------------------- */
+.ic-search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    background: rgba(30, 30, 36, 0.80);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 11px 16px;
+    border-radius: 18px;
+    backdrop-filter: blur(18px);
+
+    width: 270px;
+    transition: .25s ease;
+
+    margin-bottom: 10px;
+}
+
+.ic-search-container:hover {
+    background: rgba(38, 38, 44, 0.92);
+    transform: translateY(-1px);
+}
+
+.ic-search-container input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 0.97rem;
+    font-weight: 500;
+}
+
+.ic-search-container i {
+    color: #dcdcdc;
+    margin-right: 12px;
+    font-size: 1rem;
+}
+
+/* ----------------------------------------------
+   🎚 CHIPS (Apple Music style)
+---------------------------------------------- */
+.ic-chip-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.ic-chip {
+    padding: 9px 22px;
+    background: rgba(35, 35, 42, 0.75);
+    color: #eaeaea;
+    border-radius: 22px;
+    border: 1px solid rgba(255,255,255,0.10);
+    backdrop-filter: blur(14px);
+    font-size: 0.85rem;
+    cursor: pointer;
+    user-select: none;
+    transition: .22s ease;
+}
+
+.ic-chip:hover:not(.active) {
+    background: rgba(45, 45, 52, 0.92);
+}
+
+.ic-chip.active {
+    background: linear-gradient(135deg, #ef5350, #c62828);
+    color: #fff;
+    border-color: rgba(255,255,255,0.20);
+    box-shadow: 0 4px 12px rgba(239,83,80,0.45);
+}
+
+/* ----------------------------------------------
+   🌓 SELECT ESTADO
+---------------------------------------------- */
+.filtro-estado-select {
+    width: 190px;
+    border-radius: 18px !important;
+
+    padding: 9px 12px;
+    background: rgba(30, 30, 36, 0.85);
+    color: #fff;
+
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(14px);
+    transition: .25s ease;
+
+    margin-bottom: 6px;
+}
+
+.filtro-estado-select:hover,
+.filtro-estado-select:focus {
+    background: rgba(42, 42, 50, 0.95);
+    border-color: rgba(255,255,255,0.18);
+}
+
+/* ----------------------------------------------
+   📄 TABLA (Apple Light)
+---------------------------------------------- */
+#tabla-usuarios {
+    background: rgba(255,255,255,0.96);
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.06);
+
+    box-shadow:
+        0 18px 40px rgba(0,0,0,0.22),
+        0 4px 12px rgba(0,0,0,0.10);
+
+    animation: fadeIn .45s ease;
+
+    margin-top: 18px;
+}
+
+#tabla-usuarios thead {
+    background: linear-gradient(135deg, #fdfdfd, #f2f2f2);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: .06em;
+    font-size: 0.72rem;
+    color: #555;
+}
+
+#tabla-usuarios tbody tr {
+    transition: .20s ease;
+}
+
+#tabla-usuarios tbody tr:hover {
+    background: rgba(246,246,246,0.95);
+    transform: translateX(3px);
+}
+
+#tabla-usuarios img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(0,0,0,0.08);
+    margin-top: 2px;
+}
+
+.ic-chip-role {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    background: rgba(0,0,0,0.06);
+}
+
+.ic-badge {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    border-radius: 10px;
+}
+
+/* ----------------------------------------------
+   🔘 ACCIONES (botones)
+---------------------------------------------- */
+.btn-action {
+    border-radius: 14px !important;
+    padding: 8px 12px;
+    border: none;
+    background: #ffffff;
+    transition: 0.22s ease;
+
+    margin: 0 3px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+}
+
+.btn-action:hover {
+    box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+    transform: translateY(-2px);
+}
+
+.btn-action i {
+    font-size: 0.95rem;
+}
+
+/* ----------------------------------------------
+   🔢 PAGINACIÓN
+---------------------------------------------- */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 22px;
+    margin-bottom: 10px;
+}
+
+.page-btn {
+    padding: 7px 16px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.80);
+    border: 1px solid rgba(0,0,0,0.08);
+    backdrop-filter: blur(12px);
+    cursor: pointer;
+    transition: .22s ease;
+}
+
+.page-btn:hover {
+    background: #fff;
+    transform: translateY(-2px);
+}
+
+/* ----------------------------------------------
+   🔔 ALERTAS
+---------------------------------------------- */
+#ic-alert-box .alert {
+    border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+/* ============================================================
+   🎤 MODAL — APPLE GLASS EFFECT
+============================================================ */
+#modalEditarUsuario .modal-content {
+    background: rgba(25,25,30,0.92);
+    backdrop-filter: blur(32px);
+    border-radius: 26px;
+    border: 1px solid rgba(255,255,255,0.10);
+    color: #eee;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.65),
+        0 0 0 1px rgba(255,255,255,0.04);
+}
+
+#modalEditarUsuario .modal-header {
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+#modalEditarUsuario input,
+#modalEditarUsuario select {
+    background: rgba(55,55,65,0.85);
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #fff;
+    transition: .25s ease;
+}
+
+#modalEditarUsuario input:focus,
+#modalEditarUsuario select:focus {
+    background: rgba(65,65,75,0.95);
+    border-color: #ef5350;
+    box-shadow: 0 0 0 2px rgba(239,83,80,0.45);
+}
+
+#btnGuardarCambios {
+    background: linear-gradient(135deg, #ef5350, #c62828);
+    border: none;
+    color: #fff;
+    box-shadow: 0 12px 28px rgba(239,83,80,0.55);
+}
+
+#btnGuardarCambios:hover {
+    filter: brightness(1.05);
+}

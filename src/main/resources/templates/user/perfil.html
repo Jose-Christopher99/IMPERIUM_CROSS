@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Mi Perfil</title>
+
+
+        <link rel="stylesheet" th:href="@{/css/perfil_1.css}">
+    </head>
+
+    <body class="perfil-body">
+
+        <div class="perfil-wrapper container text-white">
+
+            <h2 class="fw-bold text-center mb-5">
+                <i class="bi bi-person-circle me-2"></i>Tu Perfil
+            </h2>
+
+            <div class="perfil-card-glass">
+
+                <div class="perfil-foto-wrapper">
+
+                    <div class="perfil-img-wrapper perfil-avatar">
+
+                        <img th:if="${usuario.persona.fotoPerfil != 'default.jpg'}"
+                             id="previewFoto"
+                             th:src="@{'/uploads/perfiles/' + ${usuario.persona.fotoPerfil}}"
+                             class="perfil-img"
+                             alt="Foto">
+
+                        <div th:if="${usuario.persona.fotoPerfil == 'default.jpg'}"
+                             class="perfil-avatar ic-avatar-large"
+                             th:text="${usuario.persona.nombre.substring(0,1) + usuario.persona.apellidoP.substring(0,1)}">
+                        </div>
+
+                    </div>
+
+                    <label for="fotoPerfil" class="btn-change-photo-right">
+                        <i class="bi bi-camera"></i>
+                    </label>
+
+                </div>
+
+                <button id="eliminarFoto" class="btn-delete-photo mt-3">
+                    <i class="bi bi-trash me-2"></i>Eliminar foto
+                </button>
+
+                <form id="perfilForm" action="/perfil/guardar" method="post" enctype="multipart/form-data">
+
+                    <input type="file" id="fotoPerfil" name="fotoPerfil" class="d-none" accept="image/*">
+
+                    <div class="perfil-grid">
+
+                        <div class="perfil-input">
+                            <label>Nombre</label>
+                            <input type="text" name="nombre" th:value="${usuario.persona.nombre}">
+                        </div>
+
+                        <div class="perfil-input">
+                            <label>Apellido Paterno</label>
+                            <input type="text" name="apellidoP" th:value="${usuario.persona.apellidoP}">
+                        </div>
+
+                        <div class="perfil-input">
+                            <label>Apellido Materno</label>
+                            <input type="text" name="apellidoM" th:value="${usuario.persona.apellidoM}">
+                        </div>
+
+                        <div class="perfil-input">
+                            <label>Teléfono</label>
+                            <input type="text" name="telefono" th:value="${usuario.persona.telefono}">
+                        </div>
+
+                        <div class="perfil-input col-span-2">
+                            <label>Correo electrónico</label>
+                            <input type="email" name="correo" th:value="${usuario.correo}">
+                        </div>
+
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn-save">
+                            <i class="bi bi-save me-2"></i>Guardar cambios
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="perfil-card-glass mt-5" style="max-width:900px; margin: 60px auto;">
+                <h4 class="text-white mb-4"><i class="bi bi-lock-fill me-2"></i>Cambiar contraseña</h4>
+
+                <form id="passwordForm" class="perfil-form">
+
+                    <div class="perfil-grid">
+                        <div class="perfil-input col-span-2">
+                            <label>Contraseña actual</label>
+                            <div class="input-pass-wrapper">
+                                <input type="password" name="actual" id="passActual">
+                                <i class="bi bi-eye toggle-pass" data-target="passActual"></i>
+                            </div>
+                        </div>
+
+                        <div class="perfil-input col-span-2">
+                            <label>Nueva contraseña</label>
+                            <div class="input-pass-wrapper">
+                                <input type="password" id="passNueva" name="nueva">
+                                <i class="bi bi-eye toggle-pass" data-target="passNueva"></i>
+                            </div>
+                        </div>
+
+                        <div class="perfil-input col-span-2">
+                            <label>Confirmar nueva contraseña</label>
+                            <div class="input-pass-wrapper">
+                                <input type="password" id="passConfirmar">
+                                <i class="bi bi-eye toggle-pass" data-target="passConfirmar"></i>
+                            </div>
+                            <small id="msgPass" style="color: #ff6b6b; display: none;">Las contraseñas no coinciden</small>
+                        </div>
+
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <button type="submit" class="btn-save">
+                            <i class="bi bi-key-fill me-2"></i>Actualizar contraseña
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+
+        <script th:src="@{/js/perfil.js}"></script>
+        <div id="toastNotif" class="toast-notif"></div>
+
+    </body>
+</html>
